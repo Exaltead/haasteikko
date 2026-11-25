@@ -18,12 +18,12 @@ const totalCount = computed(() => getTotalCount(challenge))
 <template>
   <RouterLink
     :to="{ name: 'itemChallengeAnswers', params: { id: itemId, challengeId: challenge.id } }"
-    class="flex flex-col gap-2 rounded border border-brand-orange/60 bg-white p-3 transition-colors hover:border-brand-orange hover:bg-brand-orange/5"
+    class="flex flex-col gap-2 rounded border border-primary/60 bg-surface p-3 transition-colors hover:border-primary hover:bg-primary/5"
     :data-testid="`challenge-card-${challenge.id}`"
   >
     <div class="flex flex-row items-center justify-between gap-2">
       <span class="font-medium">{{ challenge.name }}</span>
-      <BaseIcon name="ChevronRight" class="h-5 w-5 text-brand-orange" />
+      <BaseIcon name="ChevronRight" class="h-5 w-5 text-primary" />
     </div>
     <div class="flex flex-row items-center gap-3">
       <div class="flex-1">

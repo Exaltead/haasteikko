@@ -17,20 +17,20 @@ type BrandingVariantConfig = {
 
 const brandingVariantConfigs: Record<BrandingVariant, BrandingVariantConfig> = {
   primary: {
-    backgroundColor: "bg-brand-primary",
-    textColor: "text-black",
-    disabledBackgroundColor: "bg-brand-disabled",
-    disabledTextColor: "text-text-disabled",
-    iconColor: "text-white",
-    disabledIconColor: "text-white"
+    backgroundColor: "bg-primary",
+    textColor: "text-ink",
+    disabledBackgroundColor: "bg-primary-disabled",
+    disabledTextColor: "text-ink-disabled",
+    iconColor: "text-on-primary",
+    disabledIconColor: "text-on-primary"
   },
   secondary: {
-    backgroundColor: "bg-brand-warm-white",
-    textColor: "text-black",
-    disabledBackgroundColor: "bg-brand-warm-white-200",
-    disabledTextColor: "text-text-disabled",
-    iconColor: "text-brand-primary",
-    disabledIconColor: "text-text-disabled"
+    backgroundColor: "bg-surface-warm",
+    textColor: "text-ink",
+    disabledBackgroundColor: "bg-surface-muted",
+    disabledTextColor: "text-ink-disabled",
+    iconColor: "text-primary",
+    disabledIconColor: "text-ink-disabled"
   }
 }
 
@@ -63,7 +63,7 @@ const textColor = computed(() => {
 
 const iconStyle = computed(() => {
   const variantConfig = brandingVariantConfigs[props.variant]
-  const size = isIconOnly.value && props.isPill ? 'w-5 h-5' : 'w-[22px] h-fit'
+  const size = isIconOnly.value && props.isPill ? 'w-5 h-5' : 'w-5.5 h-fit'
   return size + ' ' + (props.disabled ? variantConfig.disabledIconColor : variantConfig.iconColor)
 })
 
@@ -97,7 +97,7 @@ const buttonStyle = computed(() => {
 <template>
   <button
     @click="onClick"
-    class="border border-brand-black"
+    class="border border-strong"
     :class="[buttonStyle, isIconOnly && isPill ? '' : 'py-1 px-2']"
     type="button"
     :disabled="disabled"

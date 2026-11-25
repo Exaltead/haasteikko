@@ -250,7 +250,7 @@ function toSolutionOption(item: LibraryItem, questionId: string): SolutionOption
     name: `${usedElsewhere ? "✓" : "✓✓"} ${item.title} · ${usedBy.size}/${possible}`,
     title: item.title,
     value: item.id,
-    class: "text-brand-green",
+    class: "text-success",
     possible,
   }
 }
@@ -405,10 +405,10 @@ function resetSolution() {
       <ResponsiveCardWrapper>
         <div class="flex flex-col w-full">
           <div
-            class="flex items-center justify-between w-full p-2 md:px-6 md:py-4 border-b border-brand-orange bg-white sticky top-0 z-10">
+            class="flex items-center justify-between w-full p-2 md:px-6 md:py-4 border-b border-primary bg-surface sticky top-0 z-10">
             <BrandedButton @click="$router.back()" icon="Back" variant="primary" class="ml-2 md:ml-0" />
             <div class="flex items-center gap-2">
-              <BaseIcon :name="challengeMediaType" class="w-6 h-6 md:w-8 md:h-8 text-brand-orange/70" />
+              <BaseIcon :name="challengeMediaType" class="w-6 h-6 md:w-8 md:h-8 text-primary/70" />
               <h1 class="text-lg md:text-xl font-bold whitespace-normal">{{ challengeName }}</h1>
             </div>
             <div class="w-8 md:w-10"></div> <!-- Spacer for balance -->
@@ -416,9 +416,9 @@ function resetSolution() {
 
           <TabNavigation tab1Label="Ratkaisu" :tab2Label="`Kirjastoni (${challengeLibraryItems.length})`">
             <template #tab1>
-              <div class="overflow-hidden w-full max-w-[84rem] mx-auto px-2 md:px-0 py-4">
+              <div class="overflow-hidden w-full max-w-page mx-auto px-2 md:px-0 py-4">
                 <div class="flex items-center justify-between gap-2 px-2 pb-2">
-                  <p class="text-xs text-gray-500">✓✓ vapaa · ✓ käytössä muualla · 1/3 = käytössä / sopii</p>
+                  <p class="text-xs text-ink-muted">✓✓ vapaa · ✓ käytössä muualla · 1/3 = käytössä / sopii</p>
                   <div class="flex gap-2">
                     <BrandedButton variant="secondary" text="Vie tekstinä"
                       :disabled="savingQuestionId !== null"
@@ -439,11 +439,11 @@ function resetSolution() {
 
             <template #tab2>
               <div class="flex flex-col items-center w-full">
-                <div v-if="challengeLibraryItems.length === 0" class="max-w-[84rem] mx-auto">
+                <div v-if="challengeLibraryItems.length === 0" class="max-w-page mx-auto">
                   <EmptyState message="Ei kirjastotietueita tähän haasteeseen" />
                 </div>
                 <div v-else
-                  class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-4 w-full max-w-[84rem] mx-auto px-2 md:px-0">
+                  class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-4 w-full max-w-page mx-auto px-2 md:px-0">
                   <LibraryItemCard v-for="(item, index) in challengeLibraryItems" :key="item.id" :item="item"
                     :orderingNumber="challengeLibraryItems.length - index" @itemUpdated="loadItems" />
                 </div>

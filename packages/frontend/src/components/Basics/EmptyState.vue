@@ -1,7 +1,6 @@
 <script lang="ts" setup>
 withDefaults(defineProps<{
   message: string
-  icon?: string
   size?: 'sm' | 'md' | 'lg'
 }>(), {
   size: 'md'
@@ -18,7 +17,7 @@ const getSizeClasses = (size: 'sm' | 'md' | 'lg'): string => {
 
 <template>
   <div class="text-center py-8">
-    <p :class="['text-text-primary', getSizeClasses(size)]">
+    <p :class="['text-ink', getSizeClasses(size)]">
       {{ message }}
     </p>
   </div>

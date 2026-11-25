@@ -15,8 +15,8 @@ const emit = defineEmits<{
 
 function makeTabStyle(selected: boolean) {
   return selected
-    ? "bg-brand-primary text-white"
-    : "bg-transparent text-text-primary hover:bg-brand-primary/10"
+    ? "bg-primary text-on-primary"
+    : "bg-transparent text-ink hover:bg-primary/10"
 }
 </script>
 
@@ -24,7 +24,7 @@ function makeTabStyle(selected: boolean) {
   <TabGroup as="div" class="w-full" :default-index="defaultIndex"
     @change="(index: number) => emit('change', index)">
     <TabList as="div"
-      class="bg-brand-warm-white border-b border-brand-orange/20 h-[50px] md:h-[72px] flex flex-row items-center justify-between gap-4 md:gap-8">
+      class="bg-surface-warm border-b border-primary/20 h-[50px] md:h-[72px] flex flex-row items-center justify-between gap-4 md:gap-8">
         <!-- First Tab -->
         <div class="flex flex-1 justify-center items-center h-full">
           <Tab v-slot="{ selected }">
@@ -36,7 +36,7 @@ function makeTabStyle(selected: boolean) {
         </div>
 
         <!-- Vertical Divider -->
-        <div class="h-full w-px bg-brand-orange/50"></div>
+        <div class="h-full w-px bg-primary/50"></div>
 
         <!-- Second Tab -->
         <div class="flex flex-1 justify-center items-center h-full">
@@ -49,7 +49,7 @@ function makeTabStyle(selected: boolean) {
         </div>
     </TabList>
 
-    <TabPanels class="bg-white">
+    <TabPanels class="bg-surface">
       <TabPanel>
         <slot name="tab1"></slot>
       </TabPanel>

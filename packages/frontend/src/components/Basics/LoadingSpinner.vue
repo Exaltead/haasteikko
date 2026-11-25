@@ -6,9 +6,9 @@ const props = defineProps<{
 }>()
 
 const spinnerClass = computed(() => {
-  const bgColor = props.backgroundColor ? props.backgroundColor : 'bg-brand-primary'
+  const bgColor = props.backgroundColor ? props.backgroundColor : 'bg-primary'
 
-  return `${bgColor} text-text-primary mr-3 size-5 animate-spin rounded-full border-4 border-white border-t-transparent`
+  return `${bgColor} text-ink mr-3 size-5 animate-spin rounded-full border-4 border-on-primary border-t-transparent`
 })
 </script>
 

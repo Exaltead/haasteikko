@@ -111,7 +111,7 @@ function toggleFilter(): void {
     <div class="flex flex-col gap-3 w-full h-full">
       <div class="flex flex-col">
         <div
-          class="flex flex-row justify-between md:justify-start items-center py-2 px-4 md:px-15 gap-4 md:gap-10 bg-brand-warm-white"
+          class="flex flex-row justify-between md:justify-start items-center py-2 px-4 md:px-15 gap-4 md:gap-10 bg-surface-warm"
         >
           <SearchBar v-model="searchQuery" />
           <BrandedButton icon="Filter" :onClick="toggleFilter" :isPill="true" variant="secondary" />

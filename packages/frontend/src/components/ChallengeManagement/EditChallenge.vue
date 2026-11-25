@@ -4,6 +4,7 @@ import { computed, ref } from 'vue';
 import TextInput from '../Basics/TextInput.vue';
 import BaseIcon from "@/components/Icons/BaseIcon.vue"
 import BrandedButton from '../Basics/BrandedButton.vue';
+import ErrorBanner from '../Basics/ErrorBanner.vue';
 import { useChallengeApi } from '@/api/challengeApiClient';
 import ChallengeQuestionCard from './ChallengeQuestionCard.vue';
 const challengeApiClient = useChallengeApi()
@@ -108,18 +109,16 @@ const canSubmit = computed(() => {
 <template>
   <div class="p-2">
     <button :onClick="() => emit('close')" class="top-0 left-0 relative">
-      <BaseIcon name="Back" class="text-brand-primary w-8 h-fit cursor-pointer" />
+      <BaseIcon name="Back" class="text-primary w-8 h-fit cursor-pointer" />
     </button>
-    <div class="px-10 bg-white shadow-lg rounded px-4 py-2 bg-light-gray">
+    <div class="px-10 bg-surface shadow-lg rounded px-4 py-2 bg-surface-muted">
       <div class="flex flex-col gap-4">
         <div class="flex flex-row gap-4 justify-between items-center">
           <TextInput class="basis-4/5" v-model="editTarget.name" name="Nimi" label="Haasteen nimi" />
           <BrandedButton text="Tallenna" :onClick="submit" class="h-fit" :isSubmitting="isSubmitting"
             :disabled="!canSubmit"  variant="primary"/>
         </div>
-        <div v-if="errorMessage" class="bg-red-100 border border-red-400 text-red-700 px-4 py-2 rounded">
-          {{ errorMessage }}
-        </div>
+        <ErrorBanner v-if="errorMessage">{{ errorMessage }}</ErrorBanner>
         <div class="flex flex-row gap-4">
           <label for="kind"> Haasteeseen soveltuvat: </label>
           <select name="kind" v-model="editTarget.targetMedia">
@@ -139,9 +138,9 @@ const canSubmit = computed(() => {
             <ChallengeQuestionCard :questionCount="editTarget.questions.length" :removeQuestion="removeQuestion"
               v-model="editTarget.questions[i]" />
           </li>
-          <button class="mt-4 ml-4 w-full rounded h-full flex justify-center cursor-pointer bg-brand-primary"
+          <button class="mt-4 ml-4 w-full rounded h-full flex justify-center cursor-pointer bg-primary"
             :onClick="addNewQuestion">
-            <BaseIcon name="Plus" class="w-10 text-white"></BaseIcon>
+            <BaseIcon name="Plus" class="w-10 text-on-primary"></BaseIcon>
           </button>
         </ul>
       </div>

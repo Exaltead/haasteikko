@@ -43,7 +43,7 @@ function toggleType(type: EntryTypeFilter): void {
 </script>
 
 <template>
-  <div class="flex flex-col gap-2 px-4 md:px-15 py-2 bg-brand-warm-white">
+  <div class="flex flex-col gap-2 px-4 md:px-15 py-2 bg-surface-warm">
     <BrandedSelect v-model="yearFilter" :options="yearFilterOptions" title="Vuosi" />
 
     <div class="flex flex-row gap-4">
@@ -52,9 +52,9 @@ function toggleType(type: EntryTypeFilter): void {
           type="checkbox"
           :checked="isTypeSelected('Book')"
           @change="toggleType('Book')"
-          class="w-5 h-5 accent-brand-orange"
+          class="w-5 h-5 accent-primary"
         />
-        <BaseIcon name="Book" class="w-5 h-5 text-brand-orange" />
+        <BaseIcon name="Book" class="w-5 h-5 text-primary" />
       </label>
 
       <label class="flex items-center gap-2 cursor-pointer">
@@ -62,9 +62,9 @@ function toggleType(type: EntryTypeFilter): void {
           type="checkbox"
           :checked="isTypeSelected('Game')"
           @change="toggleType('Game')"
-          class="w-5 h-5 accent-brand-orange"
+          class="w-5 h-5 accent-primary"
         />
-        <BaseIcon name="Game" class="w-5 h-5 text-brand-orange" />
+        <BaseIcon name="Game" class="w-5 h-5 text-primary" />
       </label>
     </div>
   </div>

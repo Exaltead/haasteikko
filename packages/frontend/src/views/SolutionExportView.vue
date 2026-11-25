@@ -82,21 +82,21 @@ onBeforeUnmount(() => clearTimeout(copiedTimeout))
       <ResponsiveCardWrapper>
         <div class="flex flex-col w-full">
           <div
-            class="flex items-center justify-between w-full p-2 md:px-6 md:py-4 border-b border-brand-orange bg-white sticky top-0 z-10">
+            class="flex items-center justify-between w-full p-2 md:px-6 md:py-4 border-b border-primary bg-surface sticky top-0 z-10">
             <BrandedButton @click="$router.back()" icon="Back" variant="primary" class="ml-2 md:ml-0" />
             <div class="flex items-center gap-2">
-              <BaseIcon :name="challengeMediaType" class="w-6 h-6 md:w-8 md:h-8 text-brand-orange/70" />
+              <BaseIcon :name="challengeMediaType" class="w-6 h-6 md:w-8 md:h-8 text-primary/70" />
               <h1 class="text-lg md:text-xl font-bold whitespace-normal">{{ challengeName }}</h1>
             </div>
             <div class="w-8 md:w-10"></div> <!-- Spacer for balance -->
           </div>
 
-          <div class="flex flex-col gap-2 w-full max-w-[84rem] mx-auto p-2 md:p-4">
-            <p class="text-xs text-gray-500">
+          <div class="flex flex-col gap-2 w-full max-w-page mx-auto p-2 md:p-4">
+            <p class="text-xs text-ink-muted">
               Muokkaa tekstiä vapaasti ja kopioi se leikepöydälle. Muutoksia ei tallenneta.
             </p>
             <textarea ref="textArea" v-model="text" aria-label="Ratkaisu tekstinä" rows="24"
-              class="w-full p-2 border border-brand-black rounded font-mono text-sm bg-white" />
+              class="w-full p-2 border border-strong rounded font-mono text-sm bg-surface" />
             <div class="flex justify-end gap-2">
               <BrandedButton variant="secondary" text="Palauta" :onClick="generateText" />
               <BrandedButton variant="primary" :text="copied ? 'Kopioitu!' : 'Kopioi leikepöydälle'"

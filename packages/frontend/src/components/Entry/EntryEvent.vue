@@ -27,7 +27,7 @@ const formatDate = (date: Date): string => date.toLocaleDateString("fi-FI")
 </script>
 
 <template>
-  <div class="flex flex-col gap-3 rounded border border-brand-orange bg-white p-3">
+  <div class="flex flex-col gap-3 rounded border border-primary bg-surface p-3">
     <div class="flex flex-row items-center justify-between gap-2">
       <span class="font-medium">{{ formatDate(new Date(event.completedAt)) }}</span>
       <BrandedButton
@@ -48,6 +48,6 @@ const formatDate = (date: Date): string => date.toLocaleDateString("fi-FI")
         :answers="answers"
       />
     </div>
-    <span v-else class="text-xs text-gray-400">Ei liitettyjä haasteita</span>
+    <span v-else class="text-xs text-ink-muted">Ei liitettyjä haasteita</span>
   </div>
 </template>

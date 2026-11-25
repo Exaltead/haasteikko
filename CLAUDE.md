@@ -106,6 +106,18 @@ Auth0 is used as the OAuth provider, but the frontend does NOT use the `@auth0/a
 - `MIGRATIONS_PATH` - Path to SQL migrations
 - `DATABASE_PATH` - SQLite file path (defaults to database.sqlite)
 
+## Design System
+
+Tokens live in the `@theme` block of `packages/frontend/src/style.css`, documented in Storybook
+under "Foundations" (`src/stories/`, list mirrored in `src/stories/tokens.ts`).
+- Use only the semantic utilities (`bg-primary`, `bg-surface`, `text-ink`, `text-ink-muted`,
+  `border-strong`, `text-success`, `bg-danger-subtle`, ...) — never raw Tailwind palette colors
+  (`gray-500`, `red-100`, `bg-white`) or arbitrary hex/rgba values. Add a token instead.
+- Page content columns use `max-w-page`; listing cards `max-w-card`.
+- Reuse `components/Basics/` (e.g. `ErrorBanner` for error messages, `BrandedButton`,
+  `TextInput`) and add a `*.stories.ts` next to every new Basics component.
+- Never build Tailwind class names at runtime (`max-w-[${x}]`); use `:style` instead.
+
 ## Code Style
 
 - 2 space indentation, LF line endings, 100 char max line width

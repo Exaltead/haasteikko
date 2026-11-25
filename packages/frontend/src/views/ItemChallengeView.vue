@@ -75,20 +75,20 @@ const totalCount = computed(() => (challenge.value ? getTotalCount(challenge.val
       <ResponsiveCardWrapper>
         <div class="flex flex-col w-full">
           <div
-            class="flex items-center justify-between w-full p-2 md:px-6 md:py-4 border-b border-brand-orange bg-white sticky top-0 z-10">
+            class="flex items-center justify-between w-full p-2 md:px-6 md:py-4 border-b border-primary bg-surface sticky top-0 z-10">
             <BrandedButton :onClick="() => goBack({ name: 'libraryItem', params: { id: itemId } })" icon="Back" variant="primary" class="ml-2 md:ml-0"
               data-testid="back-button" />
             <div class="flex flex-col items-center">
               <div class="flex items-center gap-2">
-                <BaseIcon :name="item.kind" class="w-6 h-6 md:w-8 md:h-8 text-brand-orange/70" />
+                <BaseIcon :name="item.kind" class="w-6 h-6 md:w-8 md:h-8 text-primary/70" />
                 <h1 class="text-lg md:text-xl font-bold whitespace-normal">{{ item.title }}</h1>
               </div>
-              <span class="text-sm text-gray-600">{{ challenge.name }}</span>
+              <span class="text-sm text-ink-muted">{{ challenge.name }}</span>
             </div>
             <div class="w-8 md:w-10"></div> <!-- Spacer for balance -->
           </div>
 
-          <div class="flex flex-col gap-4 w-full max-w-[84rem] mx-auto px-2 md:px-6 py-4">
+          <div class="flex flex-col gap-4 w-full max-w-page mx-auto px-2 md:px-6 py-4">
             <div class="flex flex-row items-center gap-3">
               <div class="flex-1">
                 <ProgressBar :progress="totalCount > 0 ? (answeredCount / totalCount) * 100 : 0" />
@@ -97,8 +97,8 @@ const totalCount = computed(() => (challenge.value ? getTotalCount(challenge.val
             </div>
 
             <div v-if="!isLinked"
-              class="flex flex-row items-center gap-2 rounded border border-brand-orange bg-brand-orange/10 p-2 text-sm">
-              <BaseIcon name="Warning" class="h-5 w-5 shrink-0 text-brand-orange" />
+              class="flex flex-row items-center gap-2 rounded border border-primary bg-primary/10 p-2 text-sm">
+              <BaseIcon name="Warning" class="h-5 w-5 shrink-0 text-primary" />
               <span>Vastauksia ei lasketa haasteeseen – liitä haaste johonkin tapahtumaan.</span>
             </div>
 

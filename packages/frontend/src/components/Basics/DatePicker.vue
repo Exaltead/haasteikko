@@ -99,17 +99,17 @@ function isToday(date: Date): boolean {
 <template>
   <div class="flex flex-col gap-1" role="group" :aria-labelledby="labelId">
     <div class="flex flex-row items-center gap-2">
-      <BaseIcon v-if="icon" :name="icon" class="text-brand-primary" aria-hidden="true" />
+      <BaseIcon v-if="icon" :name="icon" class="text-primary" aria-hidden="true" />
       <span :id="labelId">{{ label }}</span>
     </div>
 
-    <div class="rounded border border-brand-primary bg-light-gray p-2">
+    <div class="rounded border border-primary bg-surface-muted p-2">
       <!-- Month navigation -->
       <div class="mb-1 flex items-center justify-between">
         <button
           type="button"
           @click="previousMonth"
-          class="rounded p-0.5 hover:bg-brand-primary/10"
+          class="rounded p-0.5 hover:bg-primary/10"
           aria-label="Edellinen kuukausi"
         >
           <BaseIcon name="ChevronLeft" class="h-4 w-4" />
@@ -118,7 +118,7 @@ function isToday(date: Date): boolean {
         <button
           type="button"
           @click="nextMonth"
-          class="rounded p-0.5 hover:bg-brand-primary/10"
+          class="rounded p-0.5 hover:bg-primary/10"
           aria-label="Seuraava kuukausi"
         >
           <BaseIcon name="ChevronRight" class="h-4 w-4" />
@@ -126,7 +126,7 @@ function isToday(date: Date): boolean {
       </div>
 
       <!-- Weekday headers -->
-      <div class="mb-1 grid grid-cols-7 text-center text-xs text-gray-500" aria-hidden="true">
+      <div class="mb-1 grid grid-cols-7 text-center text-xs text-ink-muted" aria-hidden="true">
         <div v-for="day in weekDays" :key="day">{{ day }}</div>
       </div>
 
@@ -142,10 +142,10 @@ function isToday(date: Date): boolean {
           :aria-current="isToday(day.date) ? 'date' : undefined"
           class="rounded py-1 text-xs transition-colors"
           :class="{
-            'text-gray-400': !day.isCurrentMonth,
-            'bg-brand-primary text-white': isSelected(day.date),
-            'ring-1 ring-brand-primary': isToday(day.date) && !isSelected(day.date),
-            'hover:bg-brand-primary/10': !isSelected(day.date),
+            'text-ink-muted': !day.isCurrentMonth,
+            'bg-primary text-on-primary': isSelected(day.date),
+            'ring-1 ring-primary': isToday(day.date) && !isSelected(day.date),
+            'hover:bg-primary/10': !isSelected(day.date),
           }"
         >
           {{ day.date.getDate() }}

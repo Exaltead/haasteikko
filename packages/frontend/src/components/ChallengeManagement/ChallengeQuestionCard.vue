@@ -43,7 +43,7 @@ const questionClusterSizeOptions = [
 
 <template>
   <div v-if="!model"></div>
-  <div v-else class="bg-white shadow-lg rounded px-4 py-2 flex flex-col gap-2">
+  <div v-else class="bg-surface shadow-lg rounded px-4 py-2 flex flex-col gap-2">
     <TextInput v-model="model.question" name="kysymys" label="Kysymys" />
     <BrandedSelect v-model="model.kind" :options="kinds" title="Kysymyksen tyyppi" />
     <div v-if="model.kind === 'TextInput'">

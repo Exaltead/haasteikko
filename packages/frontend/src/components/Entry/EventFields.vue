@@ -30,13 +30,13 @@ function toggleChallenge(challengeId: string, checked: boolean) {
       >
         <input
           type="checkbox"
-          class="w-4 h-4 accent-brand-primary cursor-pointer"
+          class="w-4 h-4 accent-primary cursor-pointer"
           :checked="activatedChallengeIds.includes(challenge.id)"
           @change="toggleChallenge(challenge.id, ($event.target as HTMLInputElement).checked)"
         />
         <span>{{ challenge.name }}</span>
       </label>
-      <span v-if="challenges.length === 0" class="text-xs text-gray-400">Ei haasteita</span>
+      <span v-if="challenges.length === 0" class="text-xs text-ink-muted">Ei haasteita</span>
     </fieldset>
   </div>
 </template>

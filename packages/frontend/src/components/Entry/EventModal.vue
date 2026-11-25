@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import Modal from '@/components/Basics/PopupModal.vue'
 import BrandedButton from '@/components/Basics/BrandedButton.vue'
+import ErrorBanner from '@/components/Basics/ErrorBanner.vue'
 import EventFields from '@/components/Entry/EventFields.vue'
 import { useEventApi } from '@/api/eventApiClient'
 import type { LibraryItem } from '@/models/LibraryItem'
@@ -87,9 +88,7 @@ function closeModal(): void {
 <template>
   <Modal :show-modal="isModalOpen">
     <div class="flex flex-col gap-4 p-4">
-      <div v-if="errorMessage" class="bg-red-100 border border-red-400 text-red-700 px-4 py-2 rounded">
-        {{ errorMessage }}
-      </div>
+      <ErrorBanner v-if="errorMessage">{{ errorMessage }}</ErrorBanner>
       <EventFields
         v-model:completed-at="completedAt"
         v-model:activated-challenge-ids="activatedChallengeIds"

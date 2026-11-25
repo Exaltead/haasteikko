@@ -8,6 +8,7 @@ import EntryEvent from '@/components/Entry/EntryEvent.vue';
 import EventModal from '@/components/Entry/EventModal.vue';
 import BaseIcon from '@/components/Icons/BaseIcon.vue';
 import BrandedButton from '@/components/Basics/BrandedButton.vue';
+import ErrorBanner from '@/components/Basics/ErrorBanner.vue';
 import TabNavigation from '@/components/Basics/TabNavigation.vue';
 import ResponsiveCardWrapper from '@/components/Basics/ResponsiveCardWrapper.vue';
 import EmptyState from '@/components/Basics/EmptyState.vue';
@@ -124,11 +125,11 @@ const sortedEvents = computed(() => {
       <ResponsiveCardWrapper>
         <div class="flex flex-col w-full">
           <div
-            class="flex items-center justify-between w-full p-2 md:px-6 md:py-4 border-b border-brand-orange bg-white sticky top-0 z-10">
+            class="flex items-center justify-between w-full p-2 md:px-6 md:py-4 border-b border-primary bg-surface sticky top-0 z-10">
             <BrandedButton :onClick="() => goBack({ name: 'library' })" icon="Back" variant="primary" class="ml-2 md:ml-0"
               data-testid="back-button" />
             <div class="flex items-center gap-2">
-              <BaseIcon :name="item.kind" class="w-6 h-6 md:w-8 md:h-8 text-brand-orange/70" />
+              <BaseIcon :name="item.kind" class="w-6 h-6 md:w-8 md:h-8 text-primary/70" />
               <h1 class="text-lg md:text-xl font-bold whitespace-normal">{{ item.title }}</h1>
             </div>
             <div class="w-8 md:w-10"></div> <!-- Spacer for balance -->
@@ -137,20 +138,18 @@ const sortedEvents = computed(() => {
           <TabNavigation tab1Label="Tiedot" :tab2Label="`Tapahtumat (${sortedEvents.length})`"
             :default-index="initialTabIndex" @change="onTabChanged">
             <template #tab1>
-              <div class="w-full max-w-[84rem] mx-auto px-2 md:px-6 py-4">
+              <div class="w-full max-w-page mx-auto px-2 md:px-6 py-4">
                 <EntryBasics @objectDeleted="toLibrary" @object-edited="getItem" :item="item"
                   @edit-mode-changed="setEditingMode" />
               </div>
             </template>
 
             <template #tab2>
-              <div class="flex flex-col gap-3 w-full max-w-[84rem] mx-auto px-2 md:px-6 py-4">
-                <div v-if="eventSaveFailed"
-                  class="flex flex-row items-start justify-between gap-2 bg-red-100 border border-red-400 text-red-700 px-4 py-2 rounded"
-                  data-testid="event-save-error">
-                  <span>Kohde tallennettiin, mutta tapahtuman tallentaminen epäonnistui. Lisää tapahtuma uudelleen.</span>
-                  <button type="button" class="font-bold" aria-label="Sulje" @click="dismissEventSaveError">×</button>
-                </div>
+              <div class="flex flex-col gap-3 w-full max-w-page mx-auto px-2 md:px-6 py-4">
+                <ErrorBanner v-if="eventSaveFailed" dismissible data-testid="event-save-error"
+                  @dismiss="dismissEventSaveError">
+                  Kohde tallennettiin, mutta tapahtuman tallentaminen epäonnistui. Lisää tapahtuma uudelleen.
+                </ErrorBanner>
                 <div class="flex flex-row justify-start">
                   <BrandedButton
                     text="Lisää uusi"

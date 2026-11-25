@@ -6,6 +6,7 @@ import { computed, ref, watch } from "vue";
 
 import { useAnswerApi } from "@/api/answerApiClient";
 import TextInput from "../Basics/TextInput.vue";
+import ErrorBanner from "../Basics/ErrorBanner.vue";
 import AnswerStatus from "./AnswerStatus.vue";
 import { useAnswerSaving } from "@/composables/useAnswerSaving";
 
@@ -101,7 +102,7 @@ const displayAnswers = computed(() => {
 })
 
 function makeRadioStyle(checked: boolean) {
-  const adds = checked ? 'bg-brand-primary text-white' : 'border border-brand-primary'
+  const adds = checked ? 'bg-primary text-on-primary' : 'border border-primary'
 
   return "rounded flex items-center w-full justify-center h-full p-1 cursor-pointer" + " " + adds
 }
@@ -136,11 +137,9 @@ watch(answersMap, async (newValue) => {
 
 <template>
   <div>
-    <div v-if="errorMessage" class="bg-red-100 border border-red-400 text-red-700 px-4 py-2 rounded mb-2">
-      {{ errorMessage }}
-    </div>
+    <ErrorBanner v-if="errorMessage" class="mb-2">{{ errorMessage }}</ErrorBanner>
 
-    <div v-for="(displayAnswer, index) in displayAnswers" :key="index" class="bg-light-gray p-2">
+    <div v-for="(displayAnswer, index) in displayAnswers" :key="index" class="bg-surface-muted p-2">
 
       <RadioGroup v-if="displayAnswer.kind === 'Boolean'" v-model="answersMap.get(displayAnswer.answerId)!.answer"
         class="flex flex-col gap-1">

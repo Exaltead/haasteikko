@@ -3,7 +3,7 @@ import tailwindcss from "@tailwindcss/vite"
 
 const config: StorybookConfig = {
   stories: ["../src/**/*.stories.ts"],
-  addons: ["@storybook/addon-vitest"],
+  addons: ["@storybook/addon-vitest", "@storybook/addon-a11y"],
   framework: {
     name: "@storybook/vue3-vite",
     options: {

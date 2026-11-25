@@ -7,7 +7,7 @@ import NavBar from '@/components/NavBar.vue';
 <template>
   <div class="flex min-h-screen w-screen flex-col">
     <NavBar />
-    <RouterView class="flex-1 bg-brand-very-light-orange"/>
+    <RouterView class="flex-1 bg-primary-subtle"/>
   </div>
 
 

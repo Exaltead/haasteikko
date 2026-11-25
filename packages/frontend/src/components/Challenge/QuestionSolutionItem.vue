@@ -46,7 +46,7 @@ function handlePartUpdate(index: number, value: string) {
 </script>
 
 <template>
-  <li class="w-full p-4" :class="questionIndex % 2 === 0 ? 'bg-white' : 'bg-light-gray'">
+  <li class="w-full p-4" :class="questionIndex % 2 === 0 ? 'bg-surface' : 'bg-surface-muted'">
     <div v-if="question.kind === 'Boolean'" class="flex flex-col gap-2 w-full">
       <h2>{{ question.question }}</h2>
       <div class="flex justify-between items-center gap-2">

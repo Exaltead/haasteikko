@@ -22,9 +22,9 @@ const getIconName = (status: QuestionStatus): IconName | null => {
 
 const getIconColor = (status: QuestionStatus): string => {
   switch (status) {
-    case 'warning': return 'text-yellow-500'
-    case 'selected': return 'text-brand-green'
-    case 'unique': return 'text-brand-green'
+    case 'warning': return 'text-warning'
+    case 'selected': return 'text-success'
+    case 'unique': return 'text-success'
     default: return 'text-transparent'
   }
 }

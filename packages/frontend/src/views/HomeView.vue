@@ -86,12 +86,12 @@ async function onItemUpdated() {
 
 <template>
   <div class="p-4 md:p-8">
-    <div class="flex flex-col lg:flex-row gap-4 lg:gap-0 bg-brand-warm-white rounded-lg">
+    <div class="flex flex-col lg:flex-row gap-4 lg:gap-0 bg-surface-warm rounded-lg">
       <!-- Challenges section -->
       <div class="p-4 lg:flex-1">
         <RouterLink :to="{ name: 'challenges' }" class="flex flex-row items-center gap-1 mb-2 w-fit">
           <h2 class="text-lg font-bold">Käynnissä olevat haasteet</h2>
-          <BaseIcon name="ChevronRight" class="h-5 w-5 text-brand-orange" />
+          <BaseIcon name="ChevronRight" class="h-5 w-5 text-primary" />
         </RouterLink>
 
         <div v-if="loading" class="flex justify-center py-8">
@@ -99,7 +99,7 @@ async function onItemUpdated() {
         </div>
 
         <div v-else-if="activeChallenges.length === 0" class="text-center py-4">
-          <p class="text-gray-500">Ei aktiivisia haasteita</p>
+          <p class="text-ink-muted">Ei aktiivisia haasteita</p>
         </div>
 
         <div v-else class="flex flex-wrap gap-3 justify-center lg:justify-start">
@@ -122,17 +122,17 @@ async function onItemUpdated() {
       </div>
 
       <!-- Vertical divider -->
-      <div class="hidden lg:block w-px bg-gray-300 my-6" />
+      <div class="hidden lg:block w-px bg-divider my-6" />
 
       <!-- Horizontal divider for mobile -->
-      <div class="lg:hidden h-px bg-gray-300 mx-4" />
+      <div class="lg:hidden h-px bg-divider mx-4" />
 
       <!-- Library section -->
       <div class="p-4 lg:flex-1">
         <div class="flex flex-row justify-between items-center mb-2">
           <RouterLink :to="{ name: 'library' }" class="flex flex-row items-center gap-1 group">
             <h2 class="text-lg font-bold">Kirjasto</h2>
-            <BaseIcon name="ChevronRight" class="h-5 w-5 text-brand-orange" />
+            <BaseIcon name="ChevronRight" class="h-5 w-5 text-primary" />
           </RouterLink>
           <BrandedButton
             text="Lisää uusi"
@@ -149,7 +149,7 @@ async function onItemUpdated() {
         </div>
 
         <div v-else-if="recentLibraryItems.length === 0" class="text-center py-4">
-          <p class="text-gray-500">Ei kirjoja tai pelejä</p>
+          <p class="text-ink-muted">Ei kirjoja tai pelejä</p>
         </div>
 
         <EntryListing

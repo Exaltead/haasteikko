@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import BrandedButton from '@/components/Basics/BrandedButton.vue';
+import ErrorBanner from '@/components/Basics/ErrorBanner.vue';
 import ResponsiveCardWrapper from '@/components/Basics/ResponsiveCardWrapper.vue';
 import { computed, onMounted, ref, watch } from 'vue'
 import TextInput from "@/components/Basics/TextInput.vue"
@@ -186,14 +187,14 @@ const kinds = [
     <ResponsiveCardWrapper>
       <div class="flex flex-col w-full">
         <div
-          class="flex items-center justify-between w-full p-2 md:px-6 md:py-4 border-b border-brand-orange bg-white sticky top-0 z-10">
+          class="flex items-center justify-between w-full p-2 md:px-6 md:py-4 border-b border-primary bg-surface sticky top-0 z-10">
           <BrandedButton :onClick="cancel" icon="Back" variant="primary" class="ml-2 md:ml-0"
             data-testid="back-button" />
           <h1 class="text-lg md:text-xl font-bold whitespace-normal">Lisää uusi</h1>
           <div class="w-8 md:w-10"></div> <!-- Spacer for balance -->
         </div>
 
-        <form class="w-full max-w-[84rem] mx-auto px-2 md:px-6 py-4">
+        <form class="w-full max-w-page mx-auto px-2 md:px-6 py-4">
           <div class="flex flex-col gap-4">
             <BrandedSelect v-model="kind" :options="kinds" title="Tyyppi" />
             <div v-if="kind === 'Book'">
@@ -207,7 +208,7 @@ const kinds = [
               <TextInput name="name" label="Nimi" v-model="gameModel.title" icon="Game" />
               <TextInput name="author" label="Tekijä" :required="true" v-model="gameModel.creator" icon="Author" />
             </div>
-            <div v-if="includeEvent" class="flex flex-col gap-3 rounded border border-brand-orange bg-white p-3">
+            <div v-if="includeEvent" class="flex flex-col gap-3 rounded border border-primary bg-surface p-3">
               <div class="flex flex-row items-center justify-between gap-2">
                 <h2 class="font-medium">Tapahtuma</h2>
                 <BrandedButton
@@ -233,9 +234,7 @@ const kinds = [
               :is-pill="true"
               class="w-fit"
             />
-            <div v-if="errorMessage" class="bg-red-100 border border-red-400 text-red-700 px-4 py-2 rounded">
-              {{ errorMessage }}
-            </div>
+            <ErrorBanner v-if="errorMessage">{{ errorMessage }}</ErrorBanner>
             <div class="flex flex-row justify-between py-2 gap-3">
               <BrandedButton :onClick="cancel" text="Peru" icon="Cross" :is-pill="true" variant="secondary" />
               <BrandedButton :onClick="submitForm" :disabled="isInvalidValid" text="Tallenna" icon="Check"

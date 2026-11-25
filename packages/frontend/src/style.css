@@ -1,28 +1,48 @@
 @import 'tailwindcss';
 
-@theme{
-    --color-brand-orange: #FFA89E;
-    --color-brand-very-light-orange: #FFF3F0;
-    --color-brand-disabled-orange: #FFDDD5;
-    
-    --color-brand-warm-white: #FFFAED;
-    --color-brand-primary: #FFA89E;
-    --color-light-gray: rgb(249, 248, 246);
-    --color-text-primary: #121212;
-    --color-text-disabled: #525252;
-    --color-brand-disabled: #FFEAE5;
-    --color-brand-primary: #FFA89E;
-    --color-brand-black: #444444;
-    /* Success/solved state; same value as Tailwind's green-500 */
-    --color-brand-green: oklch(72.3% 0.219 149.579);
+/*
+ * Haasteikko design tokens. Use these semantic utilities (bg-primary, text-ink-muted,
+ * max-w-page, ...) instead of raw Tailwind palette colors or arbitrary values.
+ * Keep src/stories/tokens.ts in sync when adding or changing a token.
+ */
+@theme {
+    /* Brand */
+    --color-primary: #FFA89E;
+    --color-primary-subtle: #FFF3F0;
+    --color-primary-disabled: #FFEAE5;
+    --color-on-primary: #FFFFFF;
+
+    /* Surfaces */
+    --color-surface: #FFFFFF;
+    --color-surface-muted: rgb(249, 248, 246);
+    --color-surface-warm: #FFFAED;
+    --color-overlay: rgb(0 0 0 / 0.5);
+
+    /* Text */
+    --color-ink: #121212;
+    --color-ink-muted: oklch(55.1% 0.027 264.364);
+    --color-ink-disabled: #525252;
+
+    /* Lines */
+    --color-strong: #444444;
+    --color-divider: oklch(87.2% 0.01 258.338);
+    --color-track: oklch(92.8% 0.006 264.531);
+
+    /* Status */
+    --color-success: oklch(72.3% 0.219 149.579);
+    --color-warning: oklch(79.5% 0.184 86.047);
+    --color-danger: oklch(50.5% 0.213 27.518);
+    --color-danger-subtle: oklch(93.6% 0.032 17.717);
+    --color-danger-border: oklch(70.4% 0.191 22.216);
+
+    /* Layout widths (max-w-*) */
+    --container-page: 84rem;
+    --container-content: 1100px;
+    --container-card: 400px;
 }
 
 @layer components {
     .card {
-        @apply bg-white shadow-lg rounded
-    }
-    
-    .loading-spinner {
-        @apply animate-spin inline-block w-4 h-4 border-2 border-brand-orange border-t-transparent rounded-full
+        @apply bg-surface shadow-lg rounded
     }
 }

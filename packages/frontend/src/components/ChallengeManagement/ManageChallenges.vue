@@ -19,7 +19,7 @@ function handleEdit(challenge: Challenge): void {
     <div class="flex items-center justify-center">
       <ul class="flex flex-col gap-4">
         <li v-for="challenge in challenges" :key="challenge.id">
-          <div class="flex items-center bg-white shadow-lg rounded px-4 py-2 flex flex-col gap-2 w-100">
+          <div class="flex items-center bg-surface shadow-lg rounded px-4 py-2 flex flex-col gap-2 w-100">
             <div>
               <span class="font-bold text-xl">{{ challenge.name }}</span>
             </div>

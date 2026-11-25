@@ -33,8 +33,8 @@ async function updateItemFavorite(): Promise<void> {
 </script>
 
 <template>
-  <div class="card flex flex-col items-center justify-start md:max-w-[400px] min-w-[250px] w-full p-2.5 pt-2 gap-2">
-    <div class="flex flex-row justify-between items-center w-full px-2.5 py-1 border-b border-brand-orange">
+  <div class="card flex flex-col items-center justify-start md:max-w-card min-w-[250px] w-full p-2.5 pt-2 gap-2">
+    <div class="flex flex-row justify-between items-center w-full px-2.5 py-1 border-b border-primary">
       <div class="flex flex-row justify-between gap-2 items-center">
         <span class="font-bold">{{ `#${orderingNumber}` }}</span>
         <IconedText v-if="item.kind === 'Book'" :text="` ${item.title}`" :icon-name="'Book'" :heading="true" />
@@ -42,8 +42,8 @@ async function updateItemFavorite(): Promise<void> {
       </div>
 
       <button @click="updateItemFavorite" class="cursor-pointer">
-        <BaseIcon v-if="favorite" name="FavoriteSelected" class="text-brand-orange" />
-        <BaseIcon v-else name="FavoriteEmpty" class="text-brand-orange" />
+        <BaseIcon v-if="favorite" name="FavoriteSelected" class="text-primary" />
+        <BaseIcon v-else name="FavoriteEmpty" class="text-primary" />
       </button>
 
     </div>
@@ -58,12 +58,12 @@ async function updateItemFavorite(): Promise<void> {
           <IconedText :text="item.creator" icon-name="Author" :heading="false" />
         </div>
 
-        <BaseIcon name="ChevronRight" class="text-brand-orange h-[30px] w-[30px]" />
+        <BaseIcon name="ChevronRight" class="text-primary h-[30px] w-[30px]" />
 
       </div>
     </RouterLink>
     <div class="w-full text-right px-1 -mt-2">
-      <span class="text-xs text-gray-400">{{ item.lastCompletedAt ? formatDate(item.lastCompletedAt) : "" }}</span>
+      <span class="text-xs text-ink-muted">{{ item.lastCompletedAt ? formatDate(item.lastCompletedAt) : "" }}</span>
     </div>
   </div>
 

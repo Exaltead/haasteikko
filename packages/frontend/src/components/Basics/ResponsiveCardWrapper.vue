@@ -23,12 +23,13 @@ onUnmounted(() => {
 
 <template>
   <!-- Mobile: No card wrapper, just render content directly -->
-  <div v-if="!isDesktop" class="w-full" :class="maxWidth ? `max-w-[${maxWidth}]` : 'max-w-[1100px]'">
+  <div v-if="!isDesktop" class="w-full max-w-content" :style="maxWidth ? { maxWidth } : undefined">
     <slot ></slot>
   </div>
 
   <!-- Desktop: Wrap content in card -->
-  <div v-else class="card bg-brand-warm-white w-full shadow-lg" :class="maxWidth ? `max-w-[${maxWidth}]` : 'max-w-[1100px]'">
+  <div v-else class="card bg-surface-warm w-full max-w-content"
+    :style="maxWidth ? { maxWidth } : undefined">
     <slot ></slot>
   </div>
 </template>
