@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import IconedText from '@/components/Basics/IconedText.vue';
+import BaseCard from '@/components/Basics/BaseCard.vue';
+import IconButton from '@/components/Basics/IconButton.vue';
 import type { LibraryItemWithCompletion } from '@/composables/useEventSummary';
 import BaseIcon from '../Icons/BaseIcon.vue';
 import { ref } from 'vue';
@@ -33,20 +35,18 @@ async function updateItemFavorite(): Promise<void> {
 </script>
 
 <template>
-  <div class="card flex flex-col items-center justify-start md:max-w-card min-w-[250px] w-full p-2.5 pt-2 gap-2">
-    <div class="flex flex-row justify-between items-center w-full px-2.5 py-1 border-b border-primary">
-      <div class="flex flex-row justify-between gap-2 items-center">
+  <BaseCard padding="sm" class="items-center justify-start pt-2">
+    <template #header>
+      <div class="flex flex-row justify-between gap-2 items-center pl-2.5 py-1">
         <span class="font-bold">{{ `#${orderingNumber}` }}</span>
         <IconedText v-if="item.kind === 'Book'" :text="` ${item.title}`" :icon-name="'Book'" :heading="true" />
         <IconedText v-if="item.kind === 'Game'" :text="item.title" :icon-name="'Game'" :heading="true" />
       </div>
 
-      <button @click="updateItemFavorite" class="cursor-pointer">
-        <BaseIcon v-if="favorite" name="FavoriteSelected" class="text-primary" />
-        <BaseIcon v-else name="FavoriteEmpty" class="text-primary" />
-      </button>
-
-    </div>
+      <IconButton :icon="favorite ? 'FavoriteSelected' : 'FavoriteEmpty'"
+        :label="favorite ? 'Poista suosikeista' : 'Lisää suosikkeihin'" :aria-pressed="favorite"
+        class="mr-1.5" @click="updateItemFavorite" />
+    </template>
     <RouterLink :to="{ name: 'libraryItem', params: { id: item.id } }" class="w-full">
       <div class="flex flex-row justify-between items-center w-full px-2.5">
 
@@ -65,6 +65,5 @@ async function updateItemFavorite(): Promise<void> {
     <div class="w-full text-right px-1 -mt-2">
       <span class="text-xs text-ink-muted">{{ item.lastCompletedAt ? formatDate(item.lastCompletedAt) : "" }}</span>
     </div>
-  </div>
-
+  </BaseCard>
 </template>

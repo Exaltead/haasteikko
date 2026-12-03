@@ -1,24 +1,24 @@
 <script lang="ts" setup>
-withDefaults(defineProps<{
-  message: string
-  size?: 'sm' | 'md' | 'lg'
-}>(), {
-  size: 'md'
-})
+import type { IconName } from "@/models/iconName"
+import BaseIcon from "@/components/Icons/BaseIcon.vue"
 
-const getSizeClasses = (size: 'sm' | 'md' | 'lg'): string => {
-  switch (size) {
-    case 'sm': return 'text-sm'
-    case 'md': return 'text-base'
-    case 'lg': return 'text-lg'
-  }
-}
+withDefaults(
+  defineProps<{
+    message: string
+    size?: "sm" | "md" | "lg"
+    icon?: IconName
+  }>(),
+  { size: "md" },
+)
+
+const textClasses = { sm: "text-sm", md: "text-base", lg: "text-lg" } as const
+const iconClasses = { sm: "w-6 h-6", md: "w-8 h-8", lg: "w-12 h-12" } as const
 </script>
 
 <template>
-  <div class="text-center py-8">
-    <p :class="['text-ink', getSizeClasses(size)]">
-      {{ message }}
-    </p>
+  <div class="flex flex-col items-center gap-3 py-8 text-center">
+    <BaseIcon v-if="icon" :name="icon" class="text-primary" :class="iconClasses[size]" />
+    <p class="text-ink" :class="textClasses[size]">{{ message }}</p>
+    <div v-if="$slots.default"><slot></slot></div>
   </div>
 </template>

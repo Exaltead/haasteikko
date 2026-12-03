@@ -2,9 +2,10 @@
 import { useChallengeApi } from "@/api/challengeApiClient"
 import { useLibraryApi } from "@/api/libraryApiClient"
 import { useSolutionsApi } from "@/api/solutionsApiClient"
+import PageHeader from "@/components/Basics/PageHeader.vue"
 import BrandedButton from "@/components/Basics/BrandedButton.vue"
 import ResponsiveCardWrapper from "@/components/Basics/ResponsiveCardWrapper.vue"
-import BaseIcon from "@/components/Icons/BaseIcon.vue"
+import TextArea from "@/components/Basics/TextArea.vue"
 import type { Question, Solution } from "@/models/challenge"
 import type { LibraryItem } from "@/models/LibraryItem"
 import { formatSolutionAsText } from "@/utils/solutionText"
@@ -25,7 +26,7 @@ const items = ref<LibraryItem[]>([])
 
 // Edited text lives only here; it is never persisted
 const text = ref("")
-const textArea = useTemplateRef<HTMLTextAreaElement>("textArea")
+const textArea = useTemplateRef<InstanceType<typeof TextArea>>("textArea")
 
 function generateText() {
   text.value = formatSolutionAsText(challengeName.value, questions.value, solutions.value, items.value)
@@ -65,8 +66,8 @@ async function copyToClipboard() {
     copiedTimeout = setTimeout(() => (copied.value = false), 2000)
   } catch {
     // Clipboard access can be denied; leave the text selected so it can be copied by hand
-    textArea.value?.focus()
-    textArea.value?.select()
+    textArea.value?.textarea?.focus()
+    textArea.value?.textarea?.select()
   }
 }
 
@@ -81,22 +82,14 @@ onBeforeUnmount(() => clearTimeout(copiedTimeout))
     <div v-else class="flex flex-col items-center px-0 md:px-4">
       <ResponsiveCardWrapper>
         <div class="flex flex-col w-full">
-          <div
-            class="flex items-center justify-between w-full p-2 md:px-6 md:py-4 border-b border-primary bg-surface sticky top-0 z-10">
-            <BrandedButton @click="$router.back()" icon="Back" variant="primary" class="ml-2 md:ml-0" />
-            <div class="flex items-center gap-2">
-              <BaseIcon :name="challengeMediaType" class="w-6 h-6 md:w-8 md:h-8 text-primary/70" />
-              <h1 class="text-lg md:text-xl font-bold whitespace-normal">{{ challengeName }}</h1>
-            </div>
-            <div class="w-8 md:w-10"></div> <!-- Spacer for balance -->
-          </div>
+          <PageHeader :title="challengeName" :icon="challengeMediaType" @back="$router.back()" />
 
           <div class="flex flex-col gap-2 w-full max-w-page mx-auto p-2 md:p-4">
             <p class="text-xs text-ink-muted">
               Muokkaa tekstiä vapaasti ja kopioi se leikepöydälle. Muutoksia ei tallenneta.
             </p>
-            <textarea ref="textArea" v-model="text" aria-label="Ratkaisu tekstinä" rows="24"
-              class="w-full p-2 border border-strong rounded font-mono text-sm bg-surface" />
+            <TextArea ref="textArea" v-model="text" aria-label="Ratkaisu tekstinä" :rows="24"
+              monospace size="sm" />
             <div class="flex justify-end gap-2">
               <BrandedButton variant="secondary" text="Palauta" :onClick="generateText" />
               <BrandedButton variant="primary" :text="copied ? 'Kopioitu!' : 'Kopioi leikepöydälle'"

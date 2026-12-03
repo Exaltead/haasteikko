@@ -2,7 +2,9 @@
 import type { Challenge, Question } from '@/models/challenge';
 import { computed, ref } from 'vue';
 import TextInput from '../Basics/TextInput.vue';
-import BaseIcon from "@/components/Icons/BaseIcon.vue"
+import BrandedSelect from '../Basics/BrandedSelect.vue';
+import CheckboxInput from '../Basics/CheckboxInput.vue';
+import IconButton from '../Basics/IconButton.vue';
 import BrandedButton from '../Basics/BrandedButton.vue';
 import ErrorBanner from '../Basics/ErrorBanner.vue';
 import { useChallengeApi } from '@/api/challengeApiClient';
@@ -40,6 +42,11 @@ const errorMessage = ref<string | null>(null)
 
 const editTarget = ref<Challenge>(createEditTarget(target))
 const activeCheckBox = ref(editTarget.value.status === "active")
+
+const targetMediaOptions = [
+  { name: "Kirja", value: "Book" },
+  { name: "Peli", value: "Game" },
+]
 
 
 
@@ -108,9 +115,7 @@ const canSubmit = computed(() => {
 
 <template>
   <div class="p-2">
-    <button :onClick="() => emit('close')" class="top-0 left-0 relative">
-      <BaseIcon name="Back" class="text-primary w-8 h-fit cursor-pointer" />
-    </button>
+    <IconButton icon="Back" label="Takaisin" @click="emit('close')" />
     <div class="px-10 bg-surface shadow-lg rounded px-4 py-2 bg-surface-muted">
       <div class="flex flex-col gap-4">
         <div class="flex flex-row gap-4 justify-between items-center">
@@ -119,18 +124,10 @@ const canSubmit = computed(() => {
             :disabled="!canSubmit"  variant="primary"/>
         </div>
         <ErrorBanner v-if="errorMessage">{{ errorMessage }}</ErrorBanner>
-        <div class="flex flex-row gap-4">
-          <label for="kind"> Haasteeseen soveltuvat: </label>
-          <select name="kind" v-model="editTarget.targetMedia">
-            <option value="Book">Kirja</option>
-            <option value="Game">Peli</option>
-          </select>
-        </div>
+        <BrandedSelect v-model="editTarget.targetMedia" :options="targetMediaOptions"
+          label="Haasteeseen soveltuvat:" />
 
-        <div class="flex flex-row gap-4">
-          <input type="checkbox" v-model="activeCheckBox" name="active" />
-          <label for="active">Aktiivinen</label>
-        </div>
+        <CheckboxInput v-model="activeCheckBox" label="Aktiivinen" />
 
         <h2>Kysymykset</h2>
         <ul class="flex flex-col gap-2">
@@ -138,10 +135,8 @@ const canSubmit = computed(() => {
             <ChallengeQuestionCard :questionCount="editTarget.questions.length" :removeQuestion="removeQuestion"
               v-model="editTarget.questions[i]" />
           </li>
-          <button class="mt-4 ml-4 w-full rounded h-full flex justify-center cursor-pointer bg-primary"
-            :onClick="addNewQuestion">
-            <BaseIcon name="Plus" class="w-10 text-on-primary"></BaseIcon>
-          </button>
+          <BrandedButton icon="Plus" aria-label="Lisää tehtävä" class="mt-4 ml-4 w-full"
+            @click="addNewQuestion" />
         </ul>
       </div>
     </div>

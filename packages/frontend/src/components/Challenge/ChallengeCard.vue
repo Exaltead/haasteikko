@@ -2,6 +2,8 @@
 import type { Challenge } from '@/models/challenge'
 import BaseIcon from '@/components/Icons/BaseIcon.vue'
 import ProgressBar from '@/components/Basics/ProgressBar.vue'
+import BaseCard from '@/components/Basics/BaseCard.vue'
+import StatusBadge from '@/components/Basics/StatusBadge.vue'
 
 defineProps<{
   challenge: Challenge
@@ -15,14 +17,14 @@ defineProps<{
 
 <template>
   <RouterLink :to="{ name: 'challengeSolution', params: { id: challenge.id } }" class="w-full">
-    <div class="card flex flex-col md:max-w-card min-w-[250px] w-full p-4 gap-3">
-      <div class="flex flex-row justify-between items-center w-full border-b border-primary pb-2">
+    <BaseCard>
+      <template #header>
         <div class="flex flex-row items-center gap-2">
           <BaseIcon :name="challenge.targetMedia" class="text-primary h-6 w-6" />
           <h3 class="font-bold text-lg">{{ challenge.name }}</h3>
         </div>
         <BaseIcon name="ChevronRight" class="text-primary h-6 w-6" />
-      </div>
+      </template>
 
       <div class="flex flex-row items-center gap-3">
         <div class="flex-1">
@@ -42,10 +44,10 @@ defineProps<{
           <span>{{ attachedItemCount }} {{ challenge.targetMedia === 'Book' ? 'kirjaa' : 'peliä' }}</span>
         </div>
         <div class="flex flex-row items-center gap-1">
-          <span class="inline-block h-2 w-2 rounded-full bg-success" />
+          <StatusBadge dot tone="success" />
           <span>{{ solvedCount }} ratkaistu</span>
         </div>
       </div>
-    </div>
+    </BaseCard>
   </RouterLink>
 </template>

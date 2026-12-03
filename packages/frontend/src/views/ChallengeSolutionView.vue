@@ -5,12 +5,12 @@ import { useLibraryApi } from '@/api/libraryApiClient';
 import { useEventApi } from '@/api/eventApiClient';
 
 import { useSolutionsApi } from '@/api/solutionsApiClient';
+import PageHeader from '@/components/Basics/PageHeader.vue';
 import BrandedButton from '@/components/Basics/BrandedButton.vue';
 import PopupModal from '@/components/Basics/PopupModal.vue';
 import LibraryItemCard from '@/components/EntryListing/LibraryItemCard.vue';
 import TabNavigation from '@/components/Basics/TabNavigation.vue'
 import ResponsiveCardWrapper from '@/components/Basics/ResponsiveCardWrapper.vue'
-import BaseIcon from '@/components/Icons/BaseIcon.vue';
 import EmptyState from '@/components/Basics/EmptyState.vue';
 import QuestionSolutionItem from '@/components/Challenge/QuestionSolutionItem.vue';
 import type { Answer, Question, Solution } from '@/models/challenge';
@@ -404,15 +404,7 @@ function resetSolution() {
     <div v-else class="flex flex-col items-center px-0 md:px-4">
       <ResponsiveCardWrapper>
         <div class="flex flex-col w-full">
-          <div
-            class="flex items-center justify-between w-full p-2 md:px-6 md:py-4 border-b border-primary bg-surface sticky top-0 z-10">
-            <BrandedButton @click="$router.back()" icon="Back" variant="primary" class="ml-2 md:ml-0" />
-            <div class="flex items-center gap-2">
-              <BaseIcon :name="challengeMediaType" class="w-6 h-6 md:w-8 md:h-8 text-primary/70" />
-              <h1 class="text-lg md:text-xl font-bold whitespace-normal">{{ challengeName }}</h1>
-            </div>
-            <div class="w-8 md:w-10"></div> <!-- Spacer for balance -->
-          </div>
+          <PageHeader :title="challengeName" :icon="challengeMediaType" @back="$router.back()" />
 
           <TabNavigation tab1Label="Ratkaisu" :tab2Label="`Kirjastoni (${challengeLibraryItems.length})`">
             <template #tab1>

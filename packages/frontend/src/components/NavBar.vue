@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { computed, ref, watch } from 'vue';
-import BaseIcon from './Icons/BaseIcon.vue';
+import IconButton from './Basics/IconButton.vue';
 import BrandedButton from './Basics/BrandedButton.vue';
 import { useRouter } from 'vue-router';
 import { useAuth } from '@/plugins/AuthService';
@@ -36,11 +36,10 @@ async function doLogout() {
 <template>
   <div v-if="showNavLinks" class="md:flex bg-primary p-2 md:flex justify-between md:items-center">
     <div class="flex flex-row gap-6 items-center">
-      <button @click="toggleNavOpen" class="cursor-pointer md:hidden">
-        <BaseIcon name="Menu" class="w-6 text-on-primary" />
-      </button>
+      <IconButton icon="Menu" label="Valikko" icon-class="text-on-primary" class="md:hidden"
+        :aria-expanded="navOpen" @click="toggleNavOpen" />
       <RouterLink :to="{ name: 'home' }" class="flex flex-row items-center gap-2">
-        <BrandedButton :onClick="() => {}" icon="Home" variant="secondary" :isPill="true" />
+        <BrandedButton icon="Home" variant="secondary" :isPill="true" />
         <h1 class="font-bold text-ink">Haasteikko</h1>
       </RouterLink>
     </div>

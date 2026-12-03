@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+import IconButton from "./IconButton.vue"
+
 defineProps<{
   /** Show a close button that emits `dismiss`. */
   dismissible?: boolean
@@ -14,12 +16,13 @@ defineEmits<{ dismiss: [] }>()
       border-danger-border text-danger px-4 py-2 rounded"
   >
     <span><slot></slot></span>
-    <button
+    <IconButton
       v-if="dismissible"
-      type="button"
-      class="font-bold cursor-pointer"
-      aria-label="Sulje"
+      icon="Cross"
+      label="Sulje"
+      size="sm"
+      icon-class="text-danger"
       @click="$emit('dismiss')"
-    >×</button>
+    />
   </div>
 </template>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import PageHeader from '@/components/Basics/PageHeader.vue';
 import BrandedButton from '@/components/Basics/BrandedButton.vue';
 import ErrorBanner from '@/components/Basics/ErrorBanner.vue';
 import ResponsiveCardWrapper from '@/components/Basics/ResponsiveCardWrapper.vue';
@@ -186,17 +187,11 @@ const kinds = [
   <div class="flex flex-col items-center px-0 md:px-4">
     <ResponsiveCardWrapper>
       <div class="flex flex-col w-full">
-        <div
-          class="flex items-center justify-between w-full p-2 md:px-6 md:py-4 border-b border-primary bg-surface sticky top-0 z-10">
-          <BrandedButton :onClick="cancel" icon="Back" variant="primary" class="ml-2 md:ml-0"
-            data-testid="back-button" />
-          <h1 class="text-lg md:text-xl font-bold whitespace-normal">Lisää uusi</h1>
-          <div class="w-8 md:w-10"></div> <!-- Spacer for balance -->
-        </div>
+        <PageHeader title="Lisää uusi" @back="cancel" />
 
         <form class="w-full max-w-page mx-auto px-2 md:px-6 py-4">
           <div class="flex flex-col gap-4">
-            <BrandedSelect v-model="kind" :options="kinds" title="Tyyppi" />
+            <BrandedSelect v-model="kind" :options="kinds" label="Tyyppi" />
             <div v-if="kind === 'Book'">
               <TextInput name="name" label="Nimi" v-model="bookModel.name" icon="Book" />
               <TextInput name="author" label="Kirjailija" :required="true" v-model="bookModel.author"

@@ -45,14 +45,14 @@ const questionClusterSizeOptions = [
   <div v-if="!model"></div>
   <div v-else class="bg-surface shadow-lg rounded px-4 py-2 flex flex-col gap-2">
     <TextInput v-model="model.question" name="kysymys" label="Kysymys" />
-    <BrandedSelect v-model="model.kind" :options="kinds" title="Kysymyksen tyyppi" />
+    <BrandedSelect v-model="model.kind" :options="kinds" label="Kysymyksen tyyppi" />
     <div v-if="model.kind === 'TextInput'">
       <BrandedSelect v-model="model.questionClusterSize" :options="questionClusterSizeOptions"
-        title="Montako samaa vastausta tarvitaan?" />
+        label="Montako samaa vastausta tarvitaan?" />
     </div>
 
     <div class="flex flex-row gap-4">
-      <BrandedSelect v-model="model.number" :options="selectOptions" title="Järjestysnumero" />
+      <BrandedSelect v-model="model.number" :options="selectOptions" label="Järjestysnumero" />
 
     </div>
     <div class="flex flex-row justify-end">

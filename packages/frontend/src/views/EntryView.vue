@@ -6,7 +6,7 @@ import { useAnswerApi } from '@/api/answerApiClient';
 import EntryBasics from '@/components/Entry/EntryBasics.vue';
 import EntryEvent from '@/components/Entry/EntryEvent.vue';
 import EventModal from '@/components/Entry/EventModal.vue';
-import BaseIcon from '@/components/Icons/BaseIcon.vue';
+import PageHeader from '@/components/Basics/PageHeader.vue';
 import BrandedButton from '@/components/Basics/BrandedButton.vue';
 import ErrorBanner from '@/components/Basics/ErrorBanner.vue';
 import TabNavigation from '@/components/Basics/TabNavigation.vue';
@@ -124,16 +124,7 @@ const sortedEvents = computed(() => {
     <div v-else class="flex flex-col items-center px-0 md:px-4">
       <ResponsiveCardWrapper>
         <div class="flex flex-col w-full">
-          <div
-            class="flex items-center justify-between w-full p-2 md:px-6 md:py-4 border-b border-primary bg-surface sticky top-0 z-10">
-            <BrandedButton :onClick="() => goBack({ name: 'library' })" icon="Back" variant="primary" class="ml-2 md:ml-0"
-              data-testid="back-button" />
-            <div class="flex items-center gap-2">
-              <BaseIcon :name="item.kind" class="w-6 h-6 md:w-8 md:h-8 text-primary/70" />
-              <h1 class="text-lg md:text-xl font-bold whitespace-normal">{{ item.title }}</h1>
-            </div>
-            <div class="w-8 md:w-10"></div> <!-- Spacer for balance -->
-          </div>
+          <PageHeader :title="item.title" :icon="item.kind" @back="goBack({ name: 'library' })" />
 
           <TabNavigation tab1Label="Tiedot" :tab2Label="`Tapahtumat (${sortedEvents.length})`"
             :default-index="initialTabIndex" @change="onTabChanged">

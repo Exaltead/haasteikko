@@ -42,7 +42,9 @@ export const colorTokens: TokenGroup[] = [
     group: "Status",
     tokens: [
       { name: "success", usage: "Solved / completed" },
+      { name: "success-subtle", usage: "Success badge background" },
       { name: "warning", usage: "Partially solved / attention" },
+      { name: "warning-subtle", usage: "Warning badge background" },
       { name: "danger", usage: "Errors, failed state" },
       { name: "danger-subtle", usage: "Error banner background" },
       { name: "danger-border", usage: "Error banner border" },

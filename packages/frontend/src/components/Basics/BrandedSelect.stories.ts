@@ -6,7 +6,7 @@ const meta = {
   tags: ["autodocs"],
   component: BrandedSelect,
   args: {
-    title: "Tyyppi",
+    label: "Tyyppi",
     modelValue: "book",
     options: [
       { name: "Kirja", value: "book" },
@@ -19,5 +19,7 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {}
+export const Stacked: Story = { args: { layout: "stacked" } }
+export const Small: Story = { args: { size: "sm" } }
 export const Disabled: Story = { args: { disabled: true } }
-export const WithoutTitle: Story = { args: { title: undefined } }
+export const WithoutLabel: Story = { args: { label: undefined } }

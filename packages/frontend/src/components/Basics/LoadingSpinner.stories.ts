@@ -11,4 +11,12 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {}
-export const OnSurfaceWarm: Story = { args: { backgroundColor: "bg-surface-warm" } }
+export const Small: Story = { args: { size: "sm" } }
+export const OnPrimary: Story = {
+  args: { tone: "on-primary" },
+  render: (args) => ({
+    components: { LoadingSpinner },
+    setup: () => ({ args }),
+    template: `<div class="bg-primary p-4 inline-block rounded"><LoadingSpinner v-bind="args" /></div>`,
+  }),
+}

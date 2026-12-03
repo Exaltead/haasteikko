@@ -116,8 +116,17 @@ under "Foundations" (`src/stories/`, list mirrored in `src/stories/tokens.ts`).
   `border-strong`, `text-success`, `bg-danger-subtle`, ...) — never raw Tailwind palette colors
   (`gray-500`, `red-100`, `bg-white`) or arbitrary hex/rgba values. Add a token instead.
 - Page content columns use `max-w-page`; listing cards `max-w-card`.
-- Reuse `components/Basics/` (e.g. `ErrorBanner` for error messages, `BrandedButton`,
-  `TextInput`) and add a `*.stories.ts` next to every new Basics component.
+- Reuse the `components/Basics/` component library instead of hand-rolling markup:
+  - Actions: `BrandedButton` (variants primary/secondary/ghost/danger), `IconButton` (icon-only,
+    required `label` for aria-label)
+  - Forms: `TextInput`, `TextArea`, `BrandedSelect`, `CheckboxInput`, `DatePicker`
+  - Layout: `PageHeader` (sticky view header with `@back`), `BaseCard` (header/default/footer
+    slots), `ResponsiveCardWrapper`, `TabNavigation`, `PopupModal`
+  - Feedback: `ErrorBanner`, `EmptyState`, `LoadingSpinner`, `ProgressBar`, `StatusBadge`
+    (tones neutral/primary/success/warning/danger, or `dot`)
+- Library conventions: `variant`/`tone` + `size: "sm" | "md"` (default `md`) props with sensible
+  defaults; variant classes are static maps, shared ones in `components/Basics/variants.ts`.
+  Add a `*.stories.ts` next to every Basics component, one story per variant/size + disabled.
 - Never build Tailwind class names at runtime (`max-w-[${x}]`); use `:style` instead.
 
 ## Code Style

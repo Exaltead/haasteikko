@@ -3,111 +3,64 @@ import type { IconName } from "@/models/iconName"
 import BaseIcon from "@/components/Icons/BaseIcon.vue"
 import { computed } from "vue"
 import LoadingSpinner from "./LoadingSpinner.vue"
+import {
+  buttonSizeClasses,
+  buttonVariantClasses,
+  iconButtonSizeClasses,
+  type ButtonVariant,
+  type Size,
+} from "./variants"
 
-type BrandingVariant = "primary" | "secondary"
+const props = withDefaults(
+  defineProps<{
+    /** Legacy click handler prop; listening with `@click` works the same. */
+    onClick?: () => void
+    text?: string
+    isSubmitting?: boolean
+    icon?: IconName
+    disabled?: boolean
+    variant?: ButtonVariant
+    size?: Size
+    isPill?: boolean
+    bold?: boolean
+    type?: "button" | "submit"
+  }>(),
+  { variant: "primary", size: "md", type: "button" },
+)
 
-type BrandingVariantConfig = {
-  backgroundColor: string,
-  textColor: string
-  disabledBackgroundColor: string,
-  disabledTextColor: string
-  iconColor: string,
-  disabledIconColor: string
-}
+const variantConfig = computed(() => buttonVariantClasses[props.variant])
+const isIconOnly = computed(() => Boolean(props.icon && !props.text))
 
-const brandingVariantConfigs: Record<BrandingVariant, BrandingVariantConfig> = {
-  primary: {
-    backgroundColor: "bg-primary",
-    textColor: "text-ink",
-    disabledBackgroundColor: "bg-primary-disabled",
-    disabledTextColor: "text-ink-disabled",
-    iconColor: "text-on-primary",
-    disabledIconColor: "text-on-primary"
-  },
-  secondary: {
-    backgroundColor: "bg-surface-warm",
-    textColor: "text-ink",
-    disabledBackgroundColor: "bg-surface-muted",
-    disabledTextColor: "text-ink-disabled",
-    iconColor: "text-primary",
-    disabledIconColor: "text-ink-disabled"
-  }
-}
-
-const props = defineProps<{
-  onClick: () => void
-  text?: string
-  isSubmitting?: boolean
-  icon?: IconName
-  disabled?: boolean
-  variant: BrandingVariant
-  isPill?: boolean
-  bold?: boolean
-}>()
-
-const backgroundColor = computed(() => {
-  const variantConfig = brandingVariantConfigs[props.variant]
-  if (props.disabled) {
-    return variantConfig.disabledBackgroundColor
-  }
-  return variantConfig.backgroundColor
+const buttonClasses = computed(() => {
+  const sizes = buttonSizeClasses[props.size]
+  return [
+    props.disabled ? variantConfig.value.disabled : variantConfig.value.enabled,
+    props.disabled ? "cursor-not-allowed" : "cursor-pointer",
+    props.isPill ? "rounded-full" : "rounded",
+    isIconOnly.value && props.isPill ? iconButtonSizeClasses[props.size].padding : sizes.padding,
+    sizes.text,
+    props.bold ? "font-bold" : "",
+  ]
 })
 
-const textColor = computed(() => {
-  const variantConfig = brandingVariantConfigs[props.variant]
-  if (props.disabled) {
-    return variantConfig.disabledTextColor
-  }
-  return variantConfig.textColor
-})
-
-const iconStyle = computed(() => {
-  const variantConfig = brandingVariantConfigs[props.variant]
-  const size = isIconOnly.value && props.isPill ? 'w-5 h-5' : 'w-5.5 h-fit'
-  return size + ' ' + (props.disabled ? variantConfig.disabledIconColor : variantConfig.iconColor)
-})
-
-const isIconOnly = computed(() => {
-  return props.icon && !props.text
-})
-
-const buttonStyle = computed(() => {
-  const styles = [backgroundColor.value]
-  if (props.isPill) {
-    styles.push("rounded-full")
-    if (isIconOnly.value) {
-      styles.push("p-1")
-    }
-  } else {
-    styles.push("rounded")
-  }
-  if (props.disabled) {
-    styles.push("cursor-not-allowed")
-  } else {
-    styles.push("cursor-pointer")
-  }
-  if (props.bold) {
-    styles.push("font-bold")
-  }
-  return styles.join(" ")
-})
-
+const iconClasses = computed(() => [
+  isIconOnly.value && props.isPill
+    ? iconButtonSizeClasses[props.size].icon
+    : buttonSizeClasses[props.size].icon,
+  props.disabled ? variantConfig.value.disabledIcon : variantConfig.value.icon,
+])
 </script>
 
 <template>
-  <button
-    @click="onClick"
-    class="border border-strong"
-    :class="[buttonStyle, isIconOnly && isPill ? '' : 'py-1 px-2']"
-    type="button"
-    :disabled="disabled"
-  >
-    <div class="flex flex-row gap-1 items-center justify-between">
-      <div v-if="isSubmitting">
-        <LoadingSpinner :background-color="backgroundColor" />
-      </div>
-      <BaseIcon v-if="icon && !isSubmitting" :name="icon" :class="iconStyle" />
-      <span v-if="text" class="text-nowrap text-center" :class="textColor">{{ text }}</span>
+  <button :class="buttonClasses" :type="type" :disabled="disabled" @click="onClick?.()">
+    <div class="flex flex-row gap-1 items-center justify-center">
+      <LoadingSpinner
+        v-if="isSubmitting"
+        :size="size"
+        :tone="variant === 'primary' || variant === 'danger' ? 'on-primary' : 'primary'"
+      />
+      <BaseIcon v-else-if="icon" :name="icon" :class="iconClasses" />
+      <span v-if="text" class="text-nowrap text-center">{{ text }}</span>
     </div>
   </button>
 </template>

@@ -1,18 +1,31 @@
 <script lang="ts" setup>
-import { computed } from 'vue';
+import type { Size } from "./variants"
 
-const props = defineProps<{
-  backgroundColor?: string
-}>()
+withDefaults(
+  defineProps<{
+    size?: Size
+    /** `primary` on light surfaces, `on-primary` on primary/danger backgrounds. */
+    tone?: "primary" | "on-primary"
+  }>(),
+  { size: "md", tone: "primary" },
+)
 
-const spinnerClass = computed(() => {
-  const bgColor = props.backgroundColor ? props.backgroundColor : 'bg-primary'
+const sizeClasses: Record<Size, string> = {
+  sm: "size-4 border-2",
+  md: "size-5 border-4",
+}
 
-  return `${bgColor} text-ink mr-3 size-5 animate-spin rounded-full border-4 border-on-primary border-t-transparent`
-})
+const toneClasses = {
+  primary: "border-primary",
+  "on-primary": "border-on-primary",
+} as const
 </script>
 
 <template>
-  <div :class="spinnerClass"></div>
-
+  <span
+    role="status"
+    aria-label="Ladataan"
+    class="inline-block shrink-0 animate-spin rounded-full border-t-transparent"
+    :class="[sizeClasses[size], toneClasses[tone]]"
+  ></span>
 </template>

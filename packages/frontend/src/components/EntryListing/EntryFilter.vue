@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { computed } from "vue"
 import BrandedSelect from "@/components/Basics/BrandedSelect.vue"
-import BaseIcon from "@/components/Icons/BaseIcon.vue"
+import CheckboxInput from "@/components/Basics/CheckboxInput.vue"
 import type { YearFilterOption, EntryTypeFilter } from "@/api/preferencesApiClient"
 
 const props = defineProps<{
@@ -44,28 +44,23 @@ function toggleType(type: EntryTypeFilter): void {
 
 <template>
   <div class="flex flex-col gap-2 px-4 md:px-15 py-2 bg-surface-warm">
-    <BrandedSelect v-model="yearFilter" :options="yearFilterOptions" title="Vuosi" />
+    <BrandedSelect v-model="yearFilter" :options="yearFilterOptions" label="Vuosi" />
 
     <div class="flex flex-row gap-4">
-      <label class="flex items-center gap-2 cursor-pointer">
-        <input
-          type="checkbox"
-          :checked="isTypeSelected('Book')"
-          @change="toggleType('Book')"
-          class="w-5 h-5 accent-primary"
-        />
-        <BaseIcon name="Book" class="w-5 h-5 text-primary" />
-      </label>
-
-      <label class="flex items-center gap-2 cursor-pointer">
-        <input
-          type="checkbox"
-          :checked="isTypeSelected('Game')"
-          @change="toggleType('Game')"
-          class="w-5 h-5 accent-primary"
-        />
-        <BaseIcon name="Game" class="w-5 h-5 text-primary" />
-      </label>
+      <CheckboxInput
+        :model-value="isTypeSelected('Book')"
+        label="Kirjat"
+        icon="Book"
+        hide-label
+        @update:model-value="toggleType('Book')"
+      />
+      <CheckboxInput
+        :model-value="isTypeSelected('Game')"
+        label="Pelit"
+        icon="Game"
+        hide-label
+        @update:model-value="toggleType('Game')"
+      />
     </div>
   </div>
 </template>
