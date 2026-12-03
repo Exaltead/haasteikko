@@ -31,7 +31,7 @@ export function formatSolutionAsText(
 
   const blocks = [...questions]
     .sort((a, b) => a.number - b.number)
-    .map((question) => {
+    .map((question, index) => {
       const parts = question.questionClusterSize > 1 ? ` (${question.questionClusterSize} osaa)` : ""
       const solution = solutions.find((s) => s.questionId === question.id)
       const itemLines = pickedItemIds(question, solution)
@@ -39,7 +39,8 @@ export function formatSolutionAsText(
         .filter((item): item is LibraryItem => item !== undefined)
         .map((item) => INDENT + describeItem(item))
       const lines = itemLines.length > 0 ? itemLines : [INDENT + EMPTY_PLACEHOLDER]
-      return [`${question.number}. ${question.question}${parts}`, ...lines].join("\n")
+      // question.number is 0-based; number by position so the list reads 1, 2, 3...
+      return [`${index + 1}. ${question.question}${parts}`, ...lines].join("\n")
     })
 
   return [challengeName, ...blocks].join("\n\n")
