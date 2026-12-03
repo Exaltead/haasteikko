@@ -105,6 +105,8 @@ Auth0 is used as the OAuth provider, but the frontend does NOT use the `@auth0/a
 - `REQUIRED_AUDIENCE` - JWT audience (https://haasteikko.eu/api)
 - `MIGRATIONS_PATH` - Path to SQL migrations
 - `DATABASE_PATH` - SQLite file path (defaults to database.sqlite)
+- `PORT` / `BIND_ADDRESS` - listen port (default 3000) and address (default 127.0.0.1; nginx
+  proxies to it in production)
 
 ## Design System
 
@@ -127,3 +129,14 @@ under "Foundations" (`src/stories/`, list mirrored in `src/stories/tokens.ts`).
 ## Deployment
 
 Automated via GitHub Actions on push to main. Deploys to Ubuntu VM via rsync, restarts systemd service `haasteikko-backend`.
+
+### TLS (post-quantum)
+TLS is terminated by nginx on the VM (not in this repo); the backend serves plain HTTP behind it.
+nginx must run with OpenSSL >= 3.5 (Ubuntu 26.04) and offer the hybrid ML-KEM group first, set
+in `/etc/nginx/conf.d/pq-tls.conf`:
+```nginx
+ssl_ecdh_curve X25519MLKEM768:X25519:prime256v1;
+```
+Verify: `openssl s_client -connect haasteikko.eu:443 -groups X25519MLKEM768` reports
+`Negotiated TLS1.3 group: X25519MLKEM768`. JWT signatures stay RS256 (Auth0 has no ML-DSA);
+accepted algorithms are pinned in `ALLOWED_ALGORITHMS` in `packages/backend/src/auth.rs`.

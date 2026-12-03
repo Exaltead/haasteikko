@@ -1,49 +1,75 @@
 [Unit]
 Description=Haasteikko Rust Backend
 Documentation=https://github.com/Exaltead/haasteikko
-After=network.target
+After=network-online.target
 Wants=network-online.target
 StartLimitIntervalSec=1min
 StartLimitBurst=5
+
+# Install: copy to /etc/systemd/system/, then
+#   sudo systemctl daemon-reload && sudo systemctl restart haasteikko-backend
+#   systemd-analyze security haasteikko-backend
+# Not synced by the deploy workflow; update the server copy by hand when this file changes.
 
 [Service]
 # Run as a dedicated unprivileged user
 User=haasteikko
 Group=haasteikko
 
-# The absolute path to the backend binary
+# The binary and migrations are deployed by the `github` user; the service only reads them
 ExecStart=/opt/haasteikko/haasteikko-backend
-
-# Use an environment file for configuration (optional)
+# Listens on 127.0.0.1 only unless backend.env sets BIND_ADDRESS; nginx proxies to it
 EnvironmentFile=/etc/haasteikko/backend.env
 
-# Restart policy
 Restart=on-failure
 RestartSec=5s
-
-# Limit resource usage
-LimitNOFILE=65536
-LimitNPROC=512
-
-# Security hardening
-PrivateTmp=true
-ProtectSystem=full
-ProtectHome=true
-NoNewPrivileges=true
-ProtectKernelTunables=true
-ProtectControlGroups=true
-ProtectKernelModules=true
-RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
-
-# If binary writes to /var/log/haasteikko or /var/lib/haasteikko, allow it
-ReadWritePaths=/var/lib/haasteikko /var/log/haasteikko /opt/haasteikko
-
-# Set working directory if needed (uncomment and adjust)
-#WorkingDirectory=/opt/haasteikko/backendV2
-
-# Use the systemd kill mode and timeout adjustments
 KillMode=control-group
 TimeoutStopSec=20s
+
+LimitNOFILE=65536
+LimitNPROC=512
+UMask=0077
+
+# --- Sandboxing ---------------------------------------------------------------------------------
+# Filesystem: everything read-only except the database directory (SQLite also writes its
+# -journal/-wal files there). /etc stays readable for DNS and the CA certificates used to fetch
+# the Auth0 JWKS.
+ProtectSystem=strict
+ReadWritePaths=/var/lib/haasteikko
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+DevicePolicy=closed
+
+# Kernel and system state
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+ProtectProc=invisible
+ProcSubset=pid
+
+# Privileges: no capabilities at all, no way to gain new ones
+NoNewPrivileges=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictSUIDSGID=true
+LockPersonality=true
+RestrictRealtime=true
+RestrictNamespaces=true
+RemoveIPC=true
+MemoryDenyWriteExecute=true
+
+# Network: IP for clients/Auth0, UNIX for the journal
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+# System calls: the normal service set only, native architecture only
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged
+SystemCallErrorNumber=EPERM
 
 [Install]
 WantedBy=multi-user.target

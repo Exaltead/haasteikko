@@ -101,7 +101,10 @@ async fn run() {
         .layer(cors);
 
     let port = std::env::var("PORT").unwrap_or_else(|_| "3000".to_string());
-    let address = format!("0.0.0.0:{port}");
+    // Loopback by default: in production nginx is the only client. Set BIND_ADDRESS=0.0.0.0 to
+    // expose the API on all interfaces (e.g. inside a container).
+    let host = std::env::var("BIND_ADDRESS").unwrap_or_else(|_| "127.0.0.1".to_string());
+    let address = format!("{host}:{port}");
     println!("Listening on http://{}", address);
     let listener = tokio::net::TcpListener::bind(address).await.unwrap();
     axum::serve(listener, app).await.unwrap();

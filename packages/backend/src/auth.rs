@@ -1,4 +1,4 @@
-use jsonwebtoken::{DecodingKey, Validation, decode, jwk::JwkSet};
+use jsonwebtoken::{Algorithm, DecodingKey, Validation, decode, jwk::JwkSet};
 use reqwest::Error;
 use rusqlite::{OptionalExtension, TransactionBehavior};
 use serde::{Deserialize, Serialize};
@@ -11,6 +11,10 @@ use axum::{
 use uuid::Uuid;
 
 use crate::{AppState, database::Database};
+
+/// Signature algorithms accepted on access tokens. Auth0 signs with RS256. The token's own `alg`
+/// header is never trusted. Add ML-DSA here once Auth0 and `jsonwebtoken` support it.
+const ALLOWED_ALGORITHMS: &[Algorithm] = &[Algorithm::RS256];
 
 pub async fn fetch_jwks(url: &str) -> Result<JwkSet, Error> {
     let resp = reqwest::get(url).await?;
@@ -35,10 +39,12 @@ pub fn validate_jwt(
     let jwk = jwks.find(&kid).ok_or("No matching JWK found for kid")?;
     let decoding_key = DecodingKey::from_jwk(jwk)?;
 
-    let alg = header.alg;
+    if !ALLOWED_ALGORITHMS.contains(&header.alg) {
+        return Err(format!("Token algorithm {:?} is not allowed", header.alg).into());
+    }
 
-    let mut validation = Validation::new(alg);
-
+    let mut validation = Validation::new(ALLOWED_ALGORITHMS[0]);
+    validation.algorithms = ALLOWED_ALGORITHMS.to_vec();
     validation.set_audience(&[audience]);
 
     let token = decode::<UserClaims>(token, &decoding_key, &validation)?;
@@ -136,6 +142,27 @@ mod tests {
     use std::path::PathBuf;
     use std::sync::{Arc, Barrier};
     use tempfile::tempdir;
+
+    #[test]
+    fn rejects_tokens_not_signed_with_an_allowed_algorithm() {
+        // An HMAC key published under a kid must not let an HS256 token through.
+        let jwks: JwkSet = serde_json::from_value(serde_json::json!({
+            "keys": [{ "kty": "oct", "kid": "k1", "k": "c2VjcmV0LXNlY3JldC1zZWNyZXQtc2VjcmV0" }]
+        }))
+        .unwrap();
+        let mut header = jsonwebtoken::Header::new(Algorithm::HS256);
+        header.kid = Some("k1".into());
+        let claims = serde_json::json!({ "sub": "attacker", "aud": ["api"], "exp": 4102444800u64 });
+        let token = jsonwebtoken::encode(
+            &header,
+            &claims,
+            &jsonwebtoken::EncodingKey::from_secret(b"secret-secret-secret-secret"),
+        )
+        .unwrap();
+
+        let err = validate_jwt(&token, &jwks, "api").unwrap_err();
+        assert!(err.to_string().contains("not allowed"), "unexpected error: {err}");
+    }
 
     #[test]
     fn concurrent_first_requests_create_a_single_user() {
