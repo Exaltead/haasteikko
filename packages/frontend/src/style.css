@@ -8,9 +8,11 @@
 @theme {
     /* Brand */
     --color-primary: #FFA89E;
+    --color-primary-strong: #B4433A;
     --color-primary-subtle: #FFF3F0;
     --color-primary-disabled: #FFEAE5;
-    --color-on-primary: #FFFFFF;
+    --color-on-primary: #121212;
+    --color-on-danger: #FFFFFF;
 
     /* Surfaces */
     --color-surface: #FFFFFF;
@@ -20,7 +22,7 @@
 
     /* Text */
     --color-ink: #121212;
-    --color-ink-muted: oklch(55.1% 0.027 264.364);
+    --color-ink-muted: #5B6272;
     --color-ink-disabled: #525252;
 
     /* Lines */
@@ -29,9 +31,9 @@
     --color-track: oklch(92.8% 0.006 264.531);
 
     /* Status */
-    --color-success: oklch(72.3% 0.219 149.579);
+    --color-success: oklch(52.7% 0.154 150.069);
     --color-success-subtle: oklch(96.2% 0.044 156.743);
-    --color-warning: oklch(79.5% 0.184 86.047);
+    --color-warning: oklch(55.4% 0.135 66.442);
     --color-warning-subtle: oklch(97.3% 0.071 103.193);
     --color-danger: oklch(50.5% 0.213 27.518);
     --color-danger-subtle: oklch(93.6% 0.032 17.717);

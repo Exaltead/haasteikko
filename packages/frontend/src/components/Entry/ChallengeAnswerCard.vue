@@ -23,7 +23,7 @@ const totalCount = computed(() => getTotalCount(challenge))
   >
     <div class="flex flex-row items-center justify-between gap-2">
       <span class="font-medium">{{ challenge.name }}</span>
-      <BaseIcon name="ChevronRight" class="h-5 w-5 text-primary" />
+      <BaseIcon name="ChevronRight" class="h-5 w-5 text-primary-strong" />
     </div>
     <div class="flex flex-row items-center gap-3">
       <div class="flex-1">

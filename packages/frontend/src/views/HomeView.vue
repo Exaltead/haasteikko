@@ -91,7 +91,7 @@ async function onItemUpdated() {
       <div class="p-4 lg:flex-1">
         <RouterLink :to="{ name: 'challenges' }" class="flex flex-row items-center gap-1 mb-2 w-fit">
           <h2 class="text-lg font-bold">Käynnissä olevat haasteet</h2>
-          <BaseIcon name="ChevronRight" class="h-5 w-5 text-primary" />
+          <BaseIcon name="ChevronRight" class="h-5 w-5 text-primary-strong" />
         </RouterLink>
 
         <div v-if="loading" class="flex justify-center py-8">
@@ -132,7 +132,7 @@ async function onItemUpdated() {
         <div class="flex flex-row justify-between items-center mb-2">
           <RouterLink :to="{ name: 'library' }" class="flex flex-row items-center gap-1 group">
             <h2 class="text-lg font-bold">Kirjasto</h2>
-            <BaseIcon name="ChevronRight" class="h-5 w-5 text-primary" />
+            <BaseIcon name="ChevronRight" class="h-5 w-5 text-primary-strong" />
           </RouterLink>
           <BrandedButton
             text="Lisää uusi"

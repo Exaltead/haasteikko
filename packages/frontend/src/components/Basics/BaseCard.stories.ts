@@ -13,10 +13,10 @@ const meta = {
       <BaseCard v-bind="args">
         <template #header>
           <div class="flex items-center gap-2">
-            <BaseIcon name="Book" class="text-primary h-6 w-6" />
+            <BaseIcon name="Book" class="text-primary-strong h-6 w-6" />
             <h3 class="font-bold text-lg">Kortin otsikko</h3>
           </div>
-          <BaseIcon name="ChevronRight" class="text-primary h-6 w-6" />
+          <BaseIcon name="ChevronRight" class="text-primary-strong h-6 w-6" />
         </template>
         <p class="text-sm">Kortin sisältö tulee oletusslottiin.</p>
         <template #footer>

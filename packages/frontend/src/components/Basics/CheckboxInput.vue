@@ -34,7 +34,7 @@ const textClasses: Record<Size, string> = { sm: "text-sm", md: "text-base" }
       class="accent-primary"
       :class="[boxClasses[size], disabled ? 'cursor-not-allowed' : 'cursor-pointer']"
     />
-    <BaseIcon v-if="icon" :name="icon" class="text-primary" :class="boxClasses[size]" />
+    <BaseIcon v-if="icon" :name="icon" class="text-primary-strong" :class="boxClasses[size]" />
     <span v-if="label" :class="hideLabel ? 'sr-only' : ''">{{ label }}</span>
     <slot></slot>
   </label>

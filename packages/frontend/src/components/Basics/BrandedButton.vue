@@ -49,6 +49,13 @@ const iconClasses = computed(() => [
     : buttonSizeClasses[props.size].icon,
   props.disabled ? variantConfig.value.disabledIcon : variantConfig.value.icon,
 ])
+
+const spinnerTone = {
+  primary: "on-primary",
+  secondary: "primary",
+  ghost: "primary",
+  danger: "on-danger",
+} as const
 </script>
 
 <template>
@@ -57,7 +64,7 @@ const iconClasses = computed(() => [
       <LoadingSpinner
         v-if="isSubmitting"
         :size="size"
-        :tone="variant === 'primary' || variant === 'danger' ? 'on-primary' : 'primary'"
+        :tone="spinnerTone[variant]"
       />
       <BaseIcon v-else-if="icon" :name="icon" :class="iconClasses" />
       <span v-if="text" class="text-nowrap text-center">{{ text }}</span>

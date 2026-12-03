@@ -99,7 +99,7 @@ function isToday(date: Date): boolean {
 <template>
   <div class="flex flex-col gap-1" role="group" :aria-labelledby="labelId">
     <div class="flex flex-row items-center gap-2">
-      <BaseIcon v-if="icon" :name="icon" class="text-primary" aria-hidden="true" />
+      <BaseIcon v-if="icon" :name="icon" class="text-primary-strong" aria-hidden="true" />
       <span :id="labelId">{{ label }}</span>
     </div>
 

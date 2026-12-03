@@ -58,7 +58,7 @@ async function updateItemFavorite(): Promise<void> {
           <IconedText :text="item.creator" icon-name="Author" :heading="false" />
         </div>
 
-        <BaseIcon name="ChevronRight" class="text-primary h-[30px] w-[30px]" />
+        <BaseIcon name="ChevronRight" class="text-primary-strong h-[30px] w-[30px]" />
 
       </div>
     </RouterLink>

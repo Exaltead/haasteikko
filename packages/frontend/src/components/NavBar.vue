@@ -25,6 +25,8 @@ const showNavLinks = computed(() => {
   return router.currentRoute.value.name !== "login"
 })
 
+const navLinkClass = "text-on-primary font-medium underline-offset-4 hover:underline"
+
 async function doLogout() {
   navOpen.value = false
   await logout()
@@ -48,28 +50,32 @@ async function doLogout() {
     <div class="left-0 md:static absolute md:w-auto bg-primary w-full" :class="navClassName">
       <div class="md:flex md:flex-row p-4 md:py-0 md:gap-10 items-center">
         <div class="h-fit">
-          <RouterLink :to="{ name: 'home' }" class="text-on-primary">
+          <RouterLink :to="{ name: 'home' }" :class="navLinkClass"
+            exact-active-class="underline decoration-2">
             <span class="cursor-pointer">Koti</span>
           </RouterLink>
         </div>
         <div class="h-fit">
-          <RouterLink :to="{ name: 'library' }" class="text-on-primary">
+          <RouterLink :to="{ name: 'library' }" :class="navLinkClass"
+            active-class="underline decoration-2">
             <span class="cursor-pointer">Kirjasto</span>
           </RouterLink>
         </div>
         <div class="h-fit">
-          <RouterLink :to="{ name: 'challenges' }" class="text-on-primary">
+          <RouterLink :to="{ name: 'challenges' }" :class="navLinkClass"
+            active-class="underline decoration-2">
             <span class="cursor-pointer">Haasteet</span>
           </RouterLink>
         </div>
         <div class="h-fit">
-          <RouterLink :to="{ name: 'manageChallenges' }" class="text-on-primary">
+          <RouterLink :to="{ name: 'manageChallenges' }" :class="navLinkClass"
+            active-class="underline decoration-2">
             <span class="cursor-pointer">Hallinnoi haasteita</span>
           </RouterLink>
         </div>
 
 
-        <div class="mt-10 md:mt-0 md:px-4 text-ink border w-fit p-2 rounded-lg">
+        <div class="mt-10 md:mt-0 md:px-4 text-ink border border-strong w-fit p-2 rounded-lg">
           <button :onClick="doLogout" class="cursor-pointer">Kirjaudu ulos</button>
         </div>
       </div>

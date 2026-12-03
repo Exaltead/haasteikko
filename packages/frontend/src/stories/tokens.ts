@@ -8,9 +8,11 @@ export const colorTokens: TokenGroup[] = [
     group: "Brand",
     tokens: [
       { name: "primary", usage: "Primary actions, accents, active tabs, input borders" },
+      { name: "primary-strong", usage: "Icons and text accents on light surfaces (AA contrast)" },
       { name: "primary-subtle", usage: "App background" },
       { name: "primary-disabled", usage: "Disabled primary button background" },
-      { name: "on-primary", usage: "Text and icons placed on primary" },
+      { name: "on-primary", usage: "Text and icons placed on primary (dark: primary is light)" },
+      { name: "on-danger", usage: "Text and icons placed on danger" },
     ],
   },
   {

@@ -20,10 +20,10 @@ defineProps<{
     <BaseCard>
       <template #header>
         <div class="flex flex-row items-center gap-2">
-          <BaseIcon :name="challenge.targetMedia" class="text-primary h-6 w-6" />
+          <BaseIcon :name="challenge.targetMedia" class="text-primary-strong h-6 w-6" />
           <h3 class="font-bold text-lg">{{ challenge.name }}</h3>
         </div>
-        <BaseIcon name="ChevronRight" class="text-primary h-6 w-6" />
+        <BaseIcon name="ChevronRight" class="text-primary-strong h-6 w-6" />
       </template>
 
       <div class="flex flex-row items-center gap-3">
@@ -40,7 +40,7 @@ defineProps<{
 
       <div class="flex flex-row items-center justify-between gap-2 text-sm text-ink-muted">
         <div class="flex flex-row items-center gap-2">
-          <BaseIcon :name="challenge.targetMedia" class="h-4 w-4 text-primary" />
+          <BaseIcon :name="challenge.targetMedia" class="h-4 w-4 text-primary-strong" />
           <span>{{ attachedItemCount }} {{ challenge.targetMedia === 'Book' ? 'kirjaa' : 'peliä' }}</span>
         </div>
         <div class="flex flex-row items-center gap-1">

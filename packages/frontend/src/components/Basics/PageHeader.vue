@@ -38,7 +38,7 @@ withDefaults(
 
     <div class="flex flex-col items-center min-w-0 text-center">
       <div class="flex items-center gap-2">
-        <BaseIcon v-if="icon" :name="icon" class="w-6 h-6 md:w-8 md:h-8 text-primary/70" />
+        <BaseIcon v-if="icon" :name="icon" class="w-6 h-6 md:w-8 md:h-8 text-primary-strong" />
         <h1 class="text-lg md:text-xl font-bold whitespace-normal">{{ title }}</h1>
       </div>
       <span v-if="subtitle" class="text-sm text-ink-muted">{{ subtitle }}</span>

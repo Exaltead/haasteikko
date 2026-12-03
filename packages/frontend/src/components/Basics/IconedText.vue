@@ -10,7 +10,7 @@ defineProps<{ text: string, iconName: IconName, heading: boolean }>();
 <template>
 
   <div class="flex flex-row items-center justify-start gap-2">
-    <BaseIcon :name="iconName" class="text-primary"/>
+    <BaseIcon :name="iconName" class="text-primary-strong"/>
     <div v-if="heading" class="text-ink text-lg font-bold wrap-anywhere">
       {{ text }}
     </div>

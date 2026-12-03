@@ -36,7 +36,7 @@ defineExpose({ textarea })
 <template>
   <div class="flex flex-col gap-2">
     <div v-if="label" class="flex flex-row items-center gap-2">
-      <BaseIcon v-if="icon" :name="icon" class="text-primary" />
+      <BaseIcon v-if="icon" :name="icon" class="text-primary-strong" />
       <label :for="inputId">{{ label }}</label>
     </div>
     <textarea

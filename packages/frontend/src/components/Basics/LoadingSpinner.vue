@@ -4,8 +4,8 @@ import type { Size } from "./variants"
 withDefaults(
   defineProps<{
     size?: Size
-    /** `primary` on light surfaces, `on-primary` on primary/danger backgrounds. */
-    tone?: "primary" | "on-primary"
+    /** `primary` on light surfaces, `on-primary` / `on-danger` on those backgrounds. */
+    tone?: "primary" | "on-primary" | "on-danger"
   }>(),
   { size: "md", tone: "primary" },
 )
@@ -18,6 +18,7 @@ const sizeClasses: Record<Size, string> = {
 const toneClasses = {
   primary: "border-primary",
   "on-primary": "border-on-primary",
+  "on-danger": "border-on-danger",
 } as const
 </script>
 

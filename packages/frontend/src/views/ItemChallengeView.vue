@@ -87,7 +87,7 @@ const totalCount = computed(() => (challenge.value ? getTotalCount(challenge.val
 
             <div v-if="!isLinked"
               class="flex flex-row items-center gap-2 rounded border border-primary bg-primary/10 p-2 text-sm">
-              <BaseIcon name="Warning" class="h-5 w-5 shrink-0 text-primary" />
+              <BaseIcon name="Warning" class="h-5 w-5 shrink-0 text-primary-strong" />
               <span>Vastauksia ei lasketa haasteeseen – liitä haaste johonkin tapahtumaan.</span>
             </div>
 

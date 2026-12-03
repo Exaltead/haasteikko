@@ -22,19 +22,19 @@ export const buttonVariantClasses: Record<ButtonVariant, ButtonVariantClasses> =
   secondary: {
     enabled: "bg-surface-warm text-ink border border-strong hover:bg-primary-subtle",
     disabled: "bg-surface-muted text-ink-disabled border border-strong",
-    icon: "text-primary",
+    icon: "text-primary-strong",
     disabledIcon: "text-ink-disabled",
   },
   ghost: {
     enabled: "bg-transparent text-ink border border-transparent hover:bg-primary-subtle",
     disabled: "bg-transparent text-ink-disabled border border-transparent",
-    icon: "text-primary",
+    icon: "text-primary-strong",
     disabledIcon: "text-ink-disabled",
   },
   danger: {
-    enabled: "bg-danger text-on-primary border border-danger hover:brightness-110",
+    enabled: "bg-danger text-on-danger border border-danger hover:brightness-110",
     disabled: "bg-danger-subtle text-ink-disabled border border-danger-border",
-    icon: "text-on-primary",
+    icon: "text-on-danger",
     disabledIcon: "text-ink-disabled",
   },
 }
