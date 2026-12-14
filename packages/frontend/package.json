@@ -43,7 +43,7 @@
     "eslint": "10.17.0",
     "eslint-plugin-vue": "^10.11.1",
     "express": "^5.1.0",
-    "jose": "^6.2.18",
+    "jose": "^6.3.0",
     "playwright": "^1.58.2",
     "prettier": "^3.5.3",
     "storybook": "^10.6.3",
