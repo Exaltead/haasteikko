@@ -156,7 +156,7 @@ mod tests {
         let token = jsonwebtoken::encode(
             &header,
             &claims,
-            &jsonwebtoken::EncodingKey::from_secret(b"secret-secret-secret-secret"),
+            &jsonwebtoken::EncodingKey::from_secret(b"secret-secret-secret-secret").unwrap(),
         )
         .unwrap();
 
