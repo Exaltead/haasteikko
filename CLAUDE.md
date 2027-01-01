@@ -121,7 +121,8 @@ under "Foundations" (`src/stories/`, list mirrored in `src/stories/tokens.ts`).
     required `label` for aria-label)
   - Forms: `TextInput`, `TextArea`, `BrandedSelect`, `CheckboxInput`, `DatePicker`
   - Layout: `PageHeader` (sticky view header with `@back`), `BaseCard` (header/default/footer
-    slots), `ResponsiveCardWrapper`, `TabNavigation`, `PopupModal`
+    slots), `ResponsiveCardWrapper`, `TabNavigation`, `PopupModal`, `BottomSheet` (slides up from
+    the bottom on phones, centered dialog from `md` up; `actions` slot for stacked buttons)
   - Feedback: `ErrorBanner`, `EmptyState`, `LoadingSpinner`, `ProgressBar`, `StatusBadge`
     (tones neutral/primary/success/warning/danger, or `dot`)
 - Library conventions: `variant`/`tone` + `size: "sm" | "md"` (default `md`) props with sensible

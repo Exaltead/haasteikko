@@ -9,6 +9,7 @@ import EventModal from '@/components/Entry/EventModal.vue';
 import PageHeader from '@/components/Basics/PageHeader.vue';
 import BrandedButton from '@/components/Basics/BrandedButton.vue';
 import ErrorBanner from '@/components/Basics/ErrorBanner.vue';
+import IconButton from '@/components/Basics/IconButton.vue';
 import TabNavigation from '@/components/Basics/TabNavigation.vue';
 import ResponsiveCardWrapper from '@/components/Basics/ResponsiveCardWrapper.vue';
 import EmptyState from '@/components/Basics/EmptyState.vue';
@@ -58,6 +59,19 @@ function dismissEventSaveError() {
   history.replaceState({ ...history.state, eventSaveFailed: false }, "")
 }
 
+// Set by NewEntryView when the user picked an existing item instead of adding a duplicate:
+// show why they landed here and open a new event right away
+const duplicateAvoided = ref(
+  (history.state as { duplicateAvoided?: boolean } | null)?.duplicateAvoided ?? false,
+)
+let openNewEventOnLoad =
+  (history.state as { openNewEvent?: boolean } | null)?.openNewEvent ?? false
+
+function dismissDuplicateNotice() {
+  duplicateAvoided.value = false
+  history.replaceState({ ...history.state, duplicateAvoided: false }, "")
+}
+
 async function getChallenges() {
   challenges.value = await challengeApiClient.fetchChallenges()
 }
@@ -81,7 +95,19 @@ async function fetchData() {
 }
 
 
-watch(() => route.params.id, fetchData, { immediate: true })
+watch(
+  () => route.params.id,
+  async () => {
+    await fetchData()
+    // Challenges must be loaded first: the modal ticks the active ones by default
+    if (openNewEventOnLoad) {
+      openNewEventOnLoad = false
+      history.replaceState({ ...history.state, openNewEvent: false }, "")
+      openEventModal()
+    }
+  },
+  { immediate: true },
+)
 
 
 
@@ -105,6 +131,7 @@ function openEventModal(event?: Event) {
 async function onEventSaved() {
   showEventModal.value = false
   dismissEventSaveError()
+  dismissDuplicateNotice()
   await getEvents()
 }
 
@@ -141,6 +168,13 @@ const sortedEvents = computed(() => {
                   @dismiss="dismissEventSaveError">
                   Kohde tallennettiin, mutta tapahtuman tallentaminen epäonnistui. Lisää tapahtuma uudelleen.
                 </ErrorBanner>
+                <div v-if="duplicateAvoided" role="status" data-testid="duplicate-avoided-notice"
+                  class="flex flex-row items-start justify-between gap-2 rounded border border-success
+                    bg-success-subtle px-4 py-2 text-success">
+                  <span>{{ item.title }} oli jo kirjastossasi. Lisää uusi {{ item.kind === 'Book' ? 'lukukerta' : 'pelikerta' }} tähän.</span>
+                  <IconButton icon="Cross" label="Sulje" size="sm" icon-class="text-success"
+                    @click="dismissDuplicateNotice" />
+                </div>
                 <div class="flex flex-row justify-start">
                   <BrandedButton
                     text="Lisää uusi"

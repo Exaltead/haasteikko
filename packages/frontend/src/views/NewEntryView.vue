@@ -13,6 +13,12 @@ import { useChallengeApi } from '@/api/challengeApiClient';
 import BrandedSelect from '@/components/Basics/BrandedSelect.vue';
 import EventFields from '@/components/Entry/EventFields.vue';
 import { useRouter } from 'vue-router';
+import DuplicateSuggestions from '@/components/Entry/DuplicateSuggestions.vue';
+import DuplicatePreviewSheet from '@/components/Entry/DuplicatePreviewSheet.vue';
+import DuplicateSaveSheet from '@/components/Entry/DuplicateSaveSheet.vue';
+import { useDuplicateSearch } from '@/composables/useDuplicateSearch';
+import { withLastCompletedAt, type LibraryItemWithCompletion } from '@/composables/useEventSummary';
+import type { Event } from '@/models/Event';
 
 const router = useRouter()
 const libraryApi = useLibraryApi()
@@ -57,7 +63,23 @@ function defaultActivatedChallengeIds(): string[] {
     .map((challenge) => challenge.id)
 }
 
+// The user's library, searched for likely duplicates of the item being added
+const libraryItems = ref<LibraryItemWithCompletion[]>([])
+const libraryEvents = ref<Event[]>([])
+
+async function loadLibrary() {
+  try {
+    const [items, events] = await Promise.all([libraryApi.fetchLibraryItems(), eventApi.fetchEvents()])
+    libraryEvents.value = events
+    libraryItems.value = withLastCompletedAt(items, events)
+  } catch (error) {
+    // The duplicate check is a convenience; adding still works without it
+    console.error("Failed to load library for duplicate check:", error)
+  }
+}
+
 onMounted(async () => {
+  loadLibrary()
   challenges.value = await challengeApi.fetchChallenges()
   activatedChallengeIds.value = defaultActivatedChallengeIds()
 })
@@ -69,6 +91,45 @@ watch(kind, () => {
 const challengeOptions = computed(() => {
   return challenges.value.filter((challenge) => challenge.targetMedia === kind.value)
 })
+
+const enteredTitle = computed(() =>
+  kind.value === "Book" ? bookModel.value.name : gameModel.value.title,
+)
+const enteredAuthor = computed(() =>
+  kind.value === "Book" ? bookModel.value.author : gameModel.value.creator,
+)
+
+const duplicates = useDuplicateSearch(libraryItems, kind, enteredTitle, enteredAuthor)
+
+// Existing item opened from the suggestions
+const previewItem = ref<LibraryItem | undefined>(undefined)
+// Existing item asked about when saving; set only while that question is open
+const saveDuplicate = ref<LibraryItemWithCompletion | undefined>(undefined)
+
+// Go to the existing item with a new event open, instead of adding the item again. Replaces the
+// form's history entry, so Back doesn't return to a half-filled form.
+function addEventToExisting(item: LibraryItem) {
+  router.replace({
+    name: "libraryItem",
+    params: { id: item.id },
+    state: { entryTab: 1, openNewEvent: true, duplicateAvoided: true },
+  })
+}
+
+function openExisting(item: LibraryItem) {
+  router.push({ name: "libraryItem", params: { id: item.id } })
+}
+
+function rejectPreview(item: LibraryItem) {
+  duplicates.reject(item.id)
+  previewItem.value = undefined
+}
+
+async function saveAnyway() {
+  if (saveDuplicate.value) duplicates.reject(saveDuplicate.value.id)
+  await saveItem()
+  saveDuplicate.value = undefined
+}
 
 // The item's first event is optional: the user can remove the event card to add the item without one
 const includeEvent = ref(true)
@@ -104,6 +165,15 @@ function cancel(): void {
 }
 
 async function submitForm(): Promise<void> {
+  const duplicate = duplicates.likelyDuplicate.value
+  if (duplicate) {
+    saveDuplicate.value = duplicate
+    return
+  }
+  await saveItem()
+}
+
+async function saveItem(): Promise<void> {
   function toItem(): Omit<LibraryItem, "id" | "addedAt"> {
     if (kind.value === 'Book') {
       const newBook: Omit<Book, "id" | "addedAt"> = {
@@ -194,6 +264,8 @@ const kinds = [
             <BrandedSelect v-model="kind" :options="kinds" label="Tyyppi" />
             <div v-if="kind === 'Book'">
               <TextInput name="name" label="Nimi" v-model="bookModel.name" icon="Book" />
+              <DuplicateSuggestions :suggestions="duplicates.suggestions.value" :query="duplicates.query.value"
+                @select="(item) => (previewItem = item)" @dismiss="duplicates.dismissSuggestions" />
               <TextInput name="author" label="Kirjailija" :required="true" v-model="bookModel.author"
                 icon="Author" />
               <TextInput name="translator" label="Kääntäjä" :required="false" v-model="bookModel.translator"
@@ -201,6 +273,8 @@ const kinds = [
             </div>
             <div v-if="kind === 'Game'">
               <TextInput name="name" label="Nimi" v-model="gameModel.title" icon="Game" />
+              <DuplicateSuggestions :suggestions="duplicates.suggestions.value" :query="duplicates.query.value"
+                @select="(item) => (previewItem = item)" @dismiss="duplicates.dismissSuggestions" />
               <TextInput name="author" label="Tekijä" :required="true" v-model="gameModel.creator" icon="Author" />
             </div>
             <div v-if="includeEvent" class="flex flex-col gap-3 rounded border border-primary bg-surface p-3">
@@ -239,5 +313,11 @@ const kinds = [
         </form>
       </div>
     </ResponsiveCardWrapper>
+    <DuplicatePreviewSheet :item="previewItem" :events="libraryEvents" :challenges="challenges"
+      @re-read="addEventToExisting" @open="openExisting" @reject="rejectPreview"
+      @close="previewItem = undefined" />
+    <DuplicateSaveSheet :existing="saveDuplicate" :title="enteredTitle" :author="enteredAuthor"
+      :is-submitting="isSubmitting" @re-read="addEventToExisting" @save-anyway="saveAnyway"
+      @close="saveDuplicate = undefined" />
   </div>
 </template>
